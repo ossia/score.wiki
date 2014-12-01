@@ -4,14 +4,32 @@ Provide the required features of a temporal scenario, is the base element of i-s
 
 # Concepts
 ## Process
+A process is something that occurs in a time duration.
+A process can act in two ways : on clock, and clock-less. On clock, the Process has to reimplement a `onTick(int tick)` method. `tick` shall be 0 at the beginning of the process.
+
+A process can have handles : a start handle, and a end handle. They can be display in the start event of the parent interval for convenience, and maybe even merge / link with the previous handles.
+
+### Process Shared Model
+A Shared Model is the data shared across all views of this process. For instance, if the Process is a Curve, this particular Curve data (y = 5 at x = 2) does not change from one view to another.
+
+### Process View Model
+A View Model is a Model that contains informations specific to a View of a Shared Model.
+For instance, a Curve could be displayed in a decimal scale somewhere, and in a log scale somewhere else.
 
 ## Scenario
+A scenario contains events and intervals.
 
 ## Interval
+An interval contain Process Shared Models. It's the base data of the processes, shared across every views. For instance, the value of a curve.
+A given interval can have any number of interval contents. In a Scenario, for an Interval, only a single Interval Content is displayed at a time. Switching between Small / Full View is a change of View.
 
 ### Interval Content
+An Interval Content is a set of positioned storeys.
 
 #### Storey
+A storey contains Process View Models.
+A storey contains at most a single View Model for each Shared Model in his parent Interval.
+A storey can have a front View Model : it is the one that is edited when clicking in the storey.
 
 ## Event
 
