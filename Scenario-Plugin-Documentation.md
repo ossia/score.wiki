@@ -5,7 +5,9 @@ Provide the required features of a temporal scenario, is the base element of i-s
 # Concepts
 ## Process
 A process is something that occurs in a time duration.
-A process can act in two ways : on clock, and clock-less. On clock, the Process has to reimplement a `onTick(int tick)` method. `tick` shall be 0 at the beginning of the process.
+A process can act in two ways : on clock, and clock-less. 
+* On clock, the Process has to reimplement a `onTick(int tick)` method. `tick` shall be 0 at the beginning of the process.
+* Clock-less, the Process has to reimplement a `play()` method that is called at the beginning. Afterwards, it is on its own. A `stop()` method shall be issued at the end of the interval.
 
 A process can have handles : a start handle, and a end handle. They can be display in the start event of the parent interval for convenience, and maybe even merge / link with the previous handles.
 
