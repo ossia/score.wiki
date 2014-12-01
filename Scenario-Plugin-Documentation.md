@@ -26,7 +26,7 @@ Provide the required features of a temporal scenario, is the base element of i-s
 http://www.planetgeek.ch/2009/04/08/passive-view-command-pvc-pattern/
 
 The base element of the plug-in (Document) plug-in is built around a recursive pattern.
-At the beginning, there is an Interval. The Interval contains an IntervalContent, which contains a Storey, which contains a Scenario.
+At the beginning, there is an Interval. The Interval contains an IntervalContent, which contains a Storey, which contains a Process (ScenarioProcess).
 
 The software is carefully built in such a way that the Model and the View of each element are both entirely unaware of any other class than themselves and the elements they respectively contain. They only send signals, and the Presenter's task is to connect the signals to relevant slots.
 
@@ -47,4 +47,6 @@ More precisely :
 # To do
 
  * Port the time bar to the base interval by extending it.
- * 
+ * Unit tests
+ * Commands
+ * Complete events.
