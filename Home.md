@@ -2,6 +2,17 @@ Welcome to the i-score wiki!
 
 # Useful informations
 
+build :
+
+    brew install qt5 boost 
+    mkdir build
+    cd build
+
+    ISCORE_CMAKE_QT_CONFIG="$(find /usr/local/Cellar/qt5 -name Qt5Config.cmake)"
+    ISCORE_CMAKE_QT_PATH="$(dirname $(dirname $ISCORE_CMAKE_QT_CONFIG))"
+    cmake -DCMAKE_PREFIX_PATH="$ISCORE_CMAKE_QT_PATH/Qt5;$ISCORE_CMAKE_QT_PATH/Qt5Widgets;$ISCORE_CMAKE_QT_PATH/Qt5Network;$ISCORE_CMAKE_QT_PATH/Qt5Test;$ISCORE_CMAKE_QT_PATH/Qt5Gui;$ISCORE_CMAKE_QT_PATH/Qt5Xml;$ISCORE_CMAKE_QT_PATH/Qt5Core;" ..
+    make -j4
+
 astyle command line : 
 
     astyle -A1 -t -C -xG -S -N -w -xw -f -p -d -k1 -W1 -j -xL
