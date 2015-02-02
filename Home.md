@@ -13,6 +13,9 @@ build :
     cmake -DCMAKE_PREFIX_PATH="$ISCORE_CMAKE_QT_PATH/Qt5;$ISCORE_CMAKE_QT_PATH/Qt5Widgets;$ISCORE_CMAKE_QT_PATH/Qt5Network;$ISCORE_CMAKE_QT_PATH/Qt5Test;$ISCORE_CMAKE_QT_PATH/Qt5Gui;$ISCORE_CMAKE_QT_PATH/Qt5Xml;$ISCORE_CMAKE_QT_PATH/Qt5Core;" ..
     make -j4
 
+run : 
+    ./iscore_app
+
 astyle command line : 
 
     astyle -A1 -t -C -xG -S -N -w -xw -f -p -d -k1 -W1 -j -xL
