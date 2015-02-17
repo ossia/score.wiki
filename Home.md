@@ -17,6 +17,12 @@ run :
  
     ./iscore_app
 
+deploy : 
+
+    cmake ../i-score -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test -DISCORE_STATIC_PLUGINS:Bool=True -DCMAKE_INSTALL_PREFIX=$(pwd)/bundle
+
+
+
 astyle command line : 
 
     astyle -A1 -t -C -xG -S -N -w -xw -f -p -d -k1 -W1 -j -xL
