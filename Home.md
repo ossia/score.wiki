@@ -17,10 +17,25 @@ run :
  
     ./iscore_app
 
-deploy : 
 
-    cmake ../i-score -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test -DISCORE_STATIC_PLUGINS:Bool=True -DCMAKE_INSTALL_PREFIX=$(pwd)/bundle
+static, no deploy/bundle, no jamoma : 
 
+    cmake ../../i-score -DCMAKE_PREFIX_PATH="/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test" -DISCORE_STATIC_PLUGINS:Bool=True 
+
+shared, no deploy/bundle, no jamoma : 
+
+    cmake ../../i-score -DCMAKE_PREFIX_PATH="/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test" -DISCORE_STATIC_PLUGINS:Bool=False 
+
+shared, no deploy/bundle,  jamoma : 
+
+    cmake ../../i-score -DCMAKE_PREFIX_PATH="/usr/local/jamoma/lib;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test" -DISCORE_STATIC_PLUGINS:Bool=False 
+
+static, deploy, jamoma :
+
+    cmake ../i-score -DCMAKE_PREFIX_PATH=/usr/local/jamoma/lib;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test -DISCORE_STATIC_PLUGINS:Bool=True -DDEPLOYMENT_BUILD:Bool=True -DCMAKE_INSTALL_PREFIX=$(pwd)/bundle    
+    rm -rf bundle i-score.app
+    cmake .
+    make install
 
 
 astyle command line : 
