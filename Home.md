@@ -40,7 +40,7 @@ static, deploy, jamoma :
 
 astyle command line : 
 
-    astyle -A1 -t -C -xG -S -N -w -xw -f -p -d -k1 -W1 -j -xL
+    astyle -A1 --indent=spaces=4 -C -xG -S -N -w -xw -f -U -k1 -W1 -j -xL --close-templates
 
 cppcheck : 
     
