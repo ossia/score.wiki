@@ -2,7 +2,7 @@ Welcome to the i-score wiki!
 
 # Useful informations
 
-build :
+## build on osx :
 
     brew install qt5 boost 
     mkdir build
@@ -13,29 +13,37 @@ build :
     cmake -DCMAKE_PREFIX_PATH="$ISCORE_CMAKE_QT_PATH/Qt5;$ISCORE_CMAKE_QT_PATH/Qt5Widgets;$ISCORE_CMAKE_QT_PATH/Qt5Network;$ISCORE_CMAKE_QT_PATH/Qt5Test;$ISCORE_CMAKE_QT_PATH/Qt5Gui;$ISCORE_CMAKE_QT_PATH/Qt5Xml;$ISCORE_CMAKE_QT_PATH/Qt5Core;" ..
     make -j4
 
-run :
+### run :
  
     ./iscore_app
 
-
-static, no deploy/bundle, no jamoma : 
+# Options
+## static, no deploy/bundle, no jamoma : 
 
     cmake ../../i-score -DCMAKE_PREFIX_PATH="/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test" -DISCORE_STATIC_PLUGINS:Bool=True 
 
-shared, no deploy/bundle, no jamoma : 
+## shared, no deploy/bundle, no jamoma : 
 
     cmake ../../i-score -DCMAKE_PREFIX_PATH="/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test" -DISCORE_STATIC_PLUGINS:Bool=False 
 
-shared, no deploy/bundle,  jamoma : 
+## shared, no deploy/bundle,  jamoma : 
 
     cmake ../../i-score -DCMAKE_PREFIX_PATH="/usr/local/jamoma/share/cmake/Jamoma;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test" -DISCORE_STATIC_PLUGINS:Bool=False 
 
-static, deploy, jamoma :
+## static, deploy, jamoma :
 
     cmake ../../i-score -DCMAKE_PREFIX_PATH="/usr/local/jamoma/share/cmake/Jamoma;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5Test" -DISCORE_STATIC_PLUGINS:Bool=True -DDEPLOYMENT_BUILD:Bool=True -DCMAKE_INSTALL_PREFIX=$(pwd)/bundle   
     rm -rf bundle i-score.app
     cmake .
     make install
+
+# build on windows : 
+
+First install boost, Qt (MinGW for now), CMake
+Then in QtCreator run CMake with : 
+
+    -DBoost_INCLUDE_DIR=c:\boost_1_57_0
+ 
 
 
 astyle command line : 
