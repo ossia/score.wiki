@@ -15,7 +15,11 @@ Welcome to the i-score wiki!
 
 ### run :
  
-    ./iscore_app
+    ./i-score
+
+## Build on windows (change paths)
+
+    cmake ../i-score -DCMAKE_MAKE_PROGRAM=/f/Qt/Tools/mingw491_32/bin/mingw32-make.exe -DCMAKE_C_COMPILER=/f/Qt/Tools/mingw491_32/bin/gcc.exe -DCMAKE_CXX_COMPILER=/f/Qt/Tools/mingw491_32/bin/g++.exe " -DCMAKE_PREFIX_PATH=/f/Qt/5.4/mingw491_32/lib/cmake/Qt5;/f/Qt/5.4/mingw491_32/lib/cmake/Qt5Test" -DBOOST_ROOT=/f/boost_1_57_0 -DISCORE_STATIC_PLUGINS:Bool=True -G"MSYS Makefiles"
 
 # Options
 ## static, no deploy/bundle, no jamoma : 
