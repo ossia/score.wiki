@@ -11,7 +11,11 @@ Welcome to the i-score wiki!
     ISCORE_CMAKE_QT_CONFIG="$(find /usr/local/Cellar/qt5 -name Qt5Config.cmake)"
     ISCORE_CMAKE_QT_PATH="$(dirname $(dirname $ISCORE_CMAKE_QT_CONFIG))"
     cmake -DCMAKE_PREFIX_PATH="$ISCORE_CMAKE_QT_PATH/Qt5;$ISCORE_CMAKE_QT_PATH/Qt5Widgets;$ISCORE_CMAKE_QT_PATH/Qt5Network;$ISCORE_CMAKE_QT_PATH/Qt5Test;$ISCORE_CMAKE_QT_PATH/Qt5Gui;$ISCORE_CMAKE_QT_PATH/Qt5Xml;$ISCORE_CMAKE_QT_PATH/Qt5Core;" ..
-    make -j4
+    make all_unity -j4
+
+## To make a deployable .app
+
+    cmake -DCOTIRE_MINIMUM_NUMBER_OF_TARGET_SOURCES=5000 -DCMAKE_BUILD_TYPE=Release -DDEPLOYMENT_BUILD:Bool=True -DCMAKE_PREFIX_PATH="$ISCORE_CMAKE_QT_PATH/Qt5;/usr/local/jamoma/share/cmake" -DCMAKE_INSTALL_PREFIX=$(pwd)/bundle ~/i-score
 
 ### run :
  
