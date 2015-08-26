@@ -4,6 +4,6 @@
 
 [[Serialization]]
 
-[[Commands]]
+[[Software Design]]
 
 [[Plug-in system]]
