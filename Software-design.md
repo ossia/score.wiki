@@ -17,3 +17,8 @@ More precisely :
  * The Model is modified and sends relevant signals.
  * The Presenter catches the signals and updates the View accordingly.
  
+## Writing commands
+A simple example to follow is : `AssignMessagesToState`, which illustrates the best practices.
+
+## Sending commands
+There is a wealth of methods useful to send commands (aggregate, macro, silently, etc...) in the `iscore/commands/dispatchers` folder.
