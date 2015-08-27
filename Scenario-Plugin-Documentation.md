@@ -11,7 +11,7 @@ A process can act in two ways : on clock, and clock-less.
 
 A process can have handles : a start handle, and a end handle. They can be display in the start event of the parent interval for convenience, and maybe even merge / link with the previous handles.
 
-### Process Shared Model
+### Process Model
 A Shared Model is the data shared across all views of this process. For instance, if the Process is a Curve, this particular Curve data (y = 5 at x = 2) does not change from one view to another.
 
 ### Process View Model
@@ -19,19 +19,21 @@ A View Model is a Model that contains informations specific to a View of a Share
 For instance, a Curve could be displayed in a decimal scale somewhere, and in a log scale somewhere else.
 
 ## Scenario
-A scenario contains events and intervals.
+A scenario contains time nodes, events, states and constraints.
 
-## Interval
-An interval contain Process Shared Models. It's the base data of the processes, shared across every views. For instance, the value of a curve.
-A given interval can have any number of interval contents. In a Scenario, for an Interval, only a single Interval Content is displayed at a time. Switching between Small / Full View is a change of View.
+This is described in detail here : http://tenor2015.tenor-conference.org/papers/13-Celerier-OSSIA.pdf
 
-### Interval Content
-An Interval Content is a set of positioned storeys.
+## Constraint
+A constraint contains Process Shared Models. It's the base data of the processes, shared across every views. For instance, the value of a curve.
+A given constraint can have multiple racks. In a Scenario, for a constraint, only a single rack is displayed at a time. A constraint also has a full view with an associated rack.
 
-#### Storey
-A storey contains Process View Models.
-A storey contains at most a single View Model for each Shared Model in his parent Interval.
-A storey can have a front View Model : it is the one that is edited when clicking in the storey.
+### Rack
+A rack is a stack of slots.
+
+#### Slots
+A slot contains Process View Models.
+A slot contains at most a single View Model for each Shared Model in his parent Interval.
+A slot can have a front View Model : it is the one that is edited when clicking in the storey.
 
 ## Event
 
