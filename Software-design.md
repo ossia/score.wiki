@@ -24,3 +24,6 @@ A simple example to follow is : `AssignMessagesToState`, which illustrates the b
 There is a wealth of methods useful to send commands (aggregate, macro, silently, etc...) in the `iscore/commands/dispatchers` folder.
 
 ## State machines
+
+## Factories
+
