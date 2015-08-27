@@ -32,12 +32,15 @@ There are two options while editing a curve :
     * Suppress on overlap
 
 If we start from this : (the red arrow is the mouse movement).
+
  ![Base](https://raw.githubusercontent.com/OSSIA/i-score/master/help_files/automation/base.png)
 
 Without suppress on overlap : 
+
  ![No suppression](https://raw.githubusercontent.com/OSSIA/i-score/master/help_files/automation/no_suppr.png)
 
 With suppress on overlap : 
+
  ![Suppression](https://raw.githubusercontent.com/OSSIA/i-score/master/help_files/automation/suppr.png)
 
 #### Command objects
