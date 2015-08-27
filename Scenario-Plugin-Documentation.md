@@ -39,25 +39,26 @@ A storey can have a front View Model : it is the one that is edited when clickin
 
 ### State
 
+### Interaction between model, view model for constraint and scenario
 
-# Software design
+This is a complicated part.
 
-## Passive View Command
-http://www.planetgeek.ch/2009/04/08/passive-view-command-pvc-pattern/
+Constraints, like said before, contain processes. However to display them, there is a lot of freedom.
+The display of the data in the constraints is done in racks, which contains slots, which contains process views.
 
-The base element of the plug-in (Document) plug-in is built around a recursive pattern.
-At the beginning, there is an Interval. The Interval contains an IntervalContent, which contains a Storey, which contains a Process (ScenarioProcess).
+However a process can have multiple different views : for instance the Scenario currently has a "temporal" view model, where the lenghts are respected, but an "atemporal" view where the length in pixels of the constraints bears no relationship to the constraint's actual duration. These two views should be able to coexist, and to be displayed simultaneously without particular effort.
 
-The software is carefully built in such a way that the Model and the View of each element are both entirely unaware of any other class than themselves and the elements they respectively contain. They only send signals, and the Presenter's task is to connect the signals to relevant slots.
+Hence, one can create multiple different process view models for a single process model, and put these views in the slots he wishes.
 
-More precisely : 
- * When the user realizes a *semantic* action, like creating a new event+interval, the View sends a signal with the relevant informations (where will the new event be created).
- * The element Presenter catches the signal, creates a relevant Command object and submits it.
- * The Application Presenter catches the Command object, forwards it to the network plug-in, and applies it.
- * The Command object's redo() method is called. The Command *must* find the object on which it applies by itself, using ObjectPath and identifiers, but not pointers (else it would not work by the network).
- * The Model is modified and sends relevant signals.
- * The Presenter catches the signals and updates the View accordingly.
- 
+Now, since a Scenario is a process, we chose to add a bit more flexibility. 
+Remember that a constraint has a small view (when shown as part of a scenario), and a full view. 
+The full view is part of the constraint model, however the indicator of the small view is part of the constraint view model.
+There is one constraint view model per constraint per scenario view model (since for instance we might like to have two "atemporal views" of a scenario, with different constraint having different lengths to put different things in evidence, and see them at the same time.).
+
+This means that for instance, a scenario can be displayed twice, and the constraints in this scenario will show different racks in each view. This allows for instance for a case where each constraints has a rack with "audio" curves, and another rack with "video" curves. Instead of displaying them all one under the other, which would skew the vertical spacing between constraints, the scenario can just be displayed twice, once with all the "audio" racks set-up, and the other with all the "video" racks.
+
+
+
 
 ## GenMyModel : 0.3 - scenario plugin
 
