@@ -19,7 +19,7 @@
 
 [[Inspector plugin documentation]]
 
-[[Device explorer plugin documentation]]
+[[Device explorer documentation]]
 
 [[OSSIA plugin documentation]]
 
