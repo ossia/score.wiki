@@ -23,6 +23,11 @@ A segment can have two special parameters that can be controlled with the vertic
 One can make for instance a segment to correspond to any function he wishes, by reimplementing the interfaces like `PowerSegment{Factory,Model,Serialization}` does.
 
 ### Curve state machine
+Editing on a curve is based on a state machine, like for the scenario.
+
+There is a selection tool, and a point move tool. 
+
+A "draw" tool should be written, too.
 
 #### Curve edition facilities
 There are two options while editing a curve : 
