@@ -45,3 +45,8 @@ For simpler cases, see `MoveState` in the automation plug-in, which currently ha
 
 ## Factories
 
+Since we use a plug-in system, most of the objects through i-score are instantiated through factories that are loaded from the plug-ins at the opening of the document.
+
+For instance, the available curve segment implementations are provided through a factory.
+
+The Curve plug-in provides a container for these specific factories : if it is loaded, all the other plug-ins will be searched for factories that match this container.
