@@ -12,6 +12,11 @@ _with and without item selected in device explorer_
 * copy-paste
 
 ***
+### Split
+* split an event in two
+* slit a timenode in two
+
+***
 ### Interaction
 * add condition on event
 * add trigger : flexible constraint duration 
