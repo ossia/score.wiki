@@ -11,6 +11,7 @@ _with and without item selected in device explorer_
 * drop from the explorer
 * copy-paste
 
+***
 ### Interaction
 * add condition on event
 * add trigger : flexible constraint duration 
