@@ -7,6 +7,12 @@ _with and without item selected in device explorer_
 * on click on an event
 
 ***
+### Device
+* minuit/osc
+* load xml file
+* OSC : create a node
+
+***
 ### Flying Element 
 * drop from the explorer
 * copy-paste
@@ -22,13 +28,10 @@ _with and without item selected in device explorer_
 * add trigger : flexible constraint duration 
 
 ***
-### Device
-* minuit/osc
-* load xml file
-* OSC : create a node
-
-***
 ### Comments Block
+* add a comment Block
+* edit it
+
 ***
 ### Process
 * add new process
@@ -37,9 +40,9 @@ _with and without item selected in device explorer_
 
 ***
 ### View
-* new process view
-* rack
-* slot
+* add new process view
+* add a rack
+* add a slot
 
 ***
 ## Move item
