@@ -2,6 +2,8 @@
 
 [[Features list]]
 
+[[Glossary]]
+
 [[Object models]]
 
 [[Serialization]]
