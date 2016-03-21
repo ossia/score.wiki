@@ -10,7 +10,7 @@ http://www.planetgeek.ch/2009/04/08/passive-view-command-pvc-pattern/
 We try to build i-score in such a way that the Model and the View of each element are both entirely unaware of any other class than themselves and the elements they respectively contain. They only send signals, and the Presenter's task is to connect the signals to relevant slots.
 
 More precisely : 
- * When the user realizes a *semantic* action, like creating a new event+interval, the View sends a signal with the relevant informations (where will the new event be created).
+ * When the user realizes a *semantic* action, like creating a new event+constraint, the View sends a signal with the relevant informations (where will the new event be created).
  * The element Presenter catches the signal, creates a relevant Command object and submits it.
  * The Command object is forwarded to the network via the network plug-in.
  * The Command object's redo() method is called. The Command *must* find the object on which it applies by itself, using ModelPath and identifiers, but not pointers (else it would not work through the network).
@@ -34,7 +34,7 @@ There are default events transitions for the common cases of objects being press
 
 The general pattern relies on multiple encapsulated state machines : 
 
-* A top-level one that will handle the current "tool" (move, select, create, etc...)
+* A top-level one that will handle the current "tool" (move, create, etc...)
 * Each tool is a state which encapsulates another state machine. This is because we want to be able to change the active tool while currently doing something in a sub-state, which is not possible if all the states are part of the state machine. 
 
 Instead of relying on QGraphicsItem's facilities for knowing if an object is pressed / moved / etc., we use the "itemUnderMouse" method and a switch/case which is faster by a large amount.
