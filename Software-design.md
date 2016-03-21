@@ -50,3 +50,10 @@ Since we use a plug-in system, most of the objects through i-score are instantia
 For instance, the available curve segment implementations are provided through a factory.
 
 The Curve plug-in provides a container for these specific factories : if it is loaded, all the other plug-ins will be searched for factories that match this container.
+
+# Code safety
+
+Useful bash commands:  
+* Detect duplicate uuid : 
+
+    `egrep -roh '[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}' | sort | uniq -c | grep -v ' 1 ' | awk '{ print $2 ; }' | xargs -I{} grep -R {} . `
