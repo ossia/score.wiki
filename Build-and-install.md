@@ -1,4 +1,5 @@
-# Dependencies
+#Build
+## Dependencies
 To build, you will need the following dependencies : 
  * [qt5](http://www.qt.io/) (dev are using 5.5)
  * [cmake](https://cmake.org/)
