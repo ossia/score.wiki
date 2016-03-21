@@ -18,7 +18,7 @@ _will not be played until it's connected 'from the left' with the scenario_
 
 ### Constraint
 _Offten automatically created on state creation_
-* drag form a state to another
+* drag from a state to another
 
 ### Sequence
 _not already a real object : it's a propagation of namespace on state creation_
@@ -31,18 +31,18 @@ _not already a real object : it's a propagation of namespace on state creation_
 ***
 
 ## Device related objects
-
+_A device is a represented as a tree of addresses_
 ### Device
-* minuit/osc
+* protocols : minuit, osc
 * load xml file
 * add child to a node
 
 ### Interaction
 * add condition on event
-* add trigger : flexible constraint duration 
+* add trigger on timenode
 
 ### Process
-* add new process
+* add new process in constraint
 * interpolate states
 * record automation
 
@@ -54,7 +54,7 @@ _enable in each mode (scale, grow/shrink)_
 * move constraint vertically
 * move/resize slot
 
-### Process
+### Other Process
 * move curve point
 * change curve segment type
 * copy-paste in constraint
@@ -62,7 +62,6 @@ _enable in each mode (scale, grow/shrink)_
 ### Device
 _in popup or in explorer_
 * edit node
-* send value
 
 ***
 
@@ -78,8 +77,8 @@ _in popup or in explorer_
 
 ### Manage Process View
 * add new process view
-* add a rack _(= a set of slots)_
 * add a slot _(= a box containing process views)_
+* add a rack _(= a set of slots)_
 
 ### Browse in scenario
 * set any constraint in fullview
@@ -90,8 +89,13 @@ _in popup or in explorer_
 * select other object by browsing in inspector
 * go back in selection history
 
+### Devices
+* send a message when updating the value field
+* drag'n'drop to create/fill State
+
 ***
 # Execution
 * play from anywhere _(use default duration when flexible constraint)_
 * launch lonely state
 * launch trigger by click
+* choose clock frequency
