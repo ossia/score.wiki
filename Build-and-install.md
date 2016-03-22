@@ -2,9 +2,11 @@
 ## Dependencies
 To build, you will need the following dependencies : 
  * [qt5](http://www.qt.io/) (dev are using 5.5)
- * [cmake](https://cmake.org/)
+ * [cmake](https://cmake.org/) (> 3.1)
  * [boost](http://www.boost.org/)
  * [jamoma core](https://github.com/jamoma/JamomaCore) (_project compile without, but it's required by the API used for execution ..._)
+
+Your compiler need to be C++11 compliant (gcc5.x should work).
 
 ## OSX :
 
