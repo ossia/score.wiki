@@ -4,8 +4,8 @@ If you want to install i-score, you can get the latest version on the [release p
 
 You can also build it. Find infos here : [[Build and install]].
 
-Once you're ready, become familiar with the i-score [[Glossary]] and [[Features List]]. Tutorials and news are on the main [website](http://i-score.org).
+Once you're ready, become familiar with the i-score [[Glossary]] and the [[Features List]]. Tutorials and news are on the main [website](http://i-score.org).
 
-Concerning developers, there are pages about software structure, choice and oragnization, that you can find under the "Dev Guide" menu. 
+Concerning developers, there are pages about software structure, choice and organization, that you can find under the "Dev Guide" menu. 
 
 To contact us, you can use the form on "[about](http://i-score.org/about)" page on the website or subscribe to the [newsletters](http://i-score.org/contact).
