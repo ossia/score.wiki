@@ -29,6 +29,8 @@
 
 [[OSSIA plugin documentation]]
 
+Experimental modules : 
+
 [[Library plugin documentation]]
 
 [[Network plugin documentation]]
