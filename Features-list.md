@@ -93,12 +93,6 @@ _in popup or in explorer_
 * send a message when updating the value field
 * drag'n'drop to create/fill State
 
-### Settings
-We try put things in settings when needed. Example : 
-* execution rate
-* color skin
-* shortcuts (come as soon as possible ... )
-
 ***
 # Execution
 * play from anywhere _(use default duration when flexible constraint)_
@@ -112,3 +106,10 @@ We try put things in settings when needed. Example :
 * save in JSON, human-readable file (_be careful before editing !_)
 
 In some addons and for research purpose, other exports are possible (like temporal automatas)
+
+***
+# Settings
+We try put things in settings when needed. Example : 
+* execution rate
+* color skin
+* shortcuts (come as soon as possible ... )
