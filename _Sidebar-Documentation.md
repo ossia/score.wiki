@@ -2,7 +2,7 @@
 
 [[Features list]]
 
-[[Glossary]]
+[Glossary](http://i-score.org/glossary/)
 
 ## Dev Guide
 
