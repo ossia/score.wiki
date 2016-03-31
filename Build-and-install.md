@@ -1,12 +1,24 @@
 #Build
 ## Dependencies
 To build, you will need the following dependencies : 
- * [qt5](http://www.qt.io/) (dev are using 5.5)
- * [cmake](https://cmake.org/) (> 3.1)
- * [boost](http://www.boost.org/)
+ * [qt5](http://www.qt.io/) (>= 5.3)
+ * [cmake](https://cmake.org/) (>= 3.1)
+ * [boost](http://www.boost.org/) (>= 1.55)
  * [jamoma core](https://github.com/jamoma/JamomaCore) (_project compile without, but it's required by the API used for execution ..._)
 
 Your compiler need to be C++11 compliant (gcc5.x should work).
+
+## Debian-like systems
+
+    $ sudo apt-get install cmake qtbase5-dev qtdeclarative5-dev qttools5-dev libqt5svg5-dev libboost-dev build-essentials g++
+    $ mkdir -p build_folder
+    $ cd build_folder
+    $ cmake path/to/i-score/repo
+    $ make -j4
+_see below for CMake options_
+### run :
+ 
+    $ ./i-score
 
 ## OSX :
 
@@ -25,7 +37,7 @@ Your compiler need to be C++11 compliant (gcc5.x should work).
 
 ### run :
  
-    ./i-score
+    $ ./i-score
 
 ## Build on windows (**change paths**)
 
