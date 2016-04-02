@@ -8,4 +8,4 @@ Once you're ready, become familiar with the i-score [Glossary](http://i-score.or
 
 Concerning developers, there are pages about software structure, choice and organization, that you can find under the "Dev Guide" menu. 
 
-To contact us, you can use the form on "[about](http://i-score.org/about)" page on the website or subscribe to the [newsletters](http://i-score.org/contact).
+To contact us, you can use the form on "[about](http://i-score.org/about)" page on the website or subscribe to the [newsletters](http://i-score.org/mailing-lists).
