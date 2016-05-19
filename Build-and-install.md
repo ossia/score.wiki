@@ -85,3 +85,7 @@ cppcheck :
     brew install kf5-kdnssd
     cmake ../i-score -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/usr/local/Cellar/kf5-kdnssd/5.9.0/lib/cmake/KF5DNSSD;/usr/local/jamoma/share/cmake/Jamoma;/usr/local/Cellar/qt5/5.4.1/lib/cmake/Qt5;/usr/local/Cellar/qt5/5.4.1/lib/cmake/Qt5Test" -DISCORE_BUILD_COHESION:Bool=True -DISCORE_STATIC_PLUGINS:Bool=True -DDEPLOYMENT_BUILD:Bool=True -DCMAKE_INSTALL_PREFIX=$(pwd)/bundle
     make install
+
+## Sanitization 
+
+    clang-tidy -p ~/iscore-tidy/compile_commands.json  base/**/*.cpp --header-filter=base/ 
