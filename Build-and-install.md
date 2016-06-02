@@ -16,6 +16,29 @@ Your compiler need to be C++11 compliant (gcc5.x should work).
     $ cmake path/to/i-score/repo
     $ make -j4
 _see below for CMake options_
+
+### Ubuntu 16.04
+Here is a complete procedure for build i-score on a fresh installed Ubuntu 16.04 :
+
+    sudo apt install g++ libxml2-dev ninja libboost-dev qt5-default qtbase5-dev-tools qtdeclarative5-dev libqt5svg5-dev libqt5websockets5-dev git cmake libportmidi0 libasound2
+    git clone https://github.com/Jamoma/JamomaCore --depth=1
+
+    mkdir jamoma-build
+    cd jamoma-build
+    cmake ../JamomaCore
+    cmake --build . --target package -- -j8
+    sudo dpkg -i JamomaCore-0.6-dev-Linux.deb 
+    cd ..
+
+    git clone https://github.com/OSSIA/i-score
+    cd i-score
+    git submodule update --init --recursive
+    cd ..
+    mkdir i-score-build
+    cd i-score-build
+    cmake ../i-score -DISCORE_CONFIGURATION=static-release -DCMAKE_PREFIX_PATH=/usr/local/jamoma/share/cmake/Jamoma
+    cmake --build . -- -j8
+
 ### run :
  
     $ ./i-score
