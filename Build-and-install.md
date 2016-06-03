@@ -1,12 +1,15 @@
 #Build
 ## Dependencies
 To build, you will need the following dependencies : 
- * [qt5](http://www.qt.io/) (>= 5.3)
- * [cmake](https://cmake.org/) (>= 3.1)
- * [boost](http://www.boost.org/) (>= 1.55)
+ * [qt5](http://www.qt.io/) (>= 5.6)
+ * [cmake](https://cmake.org/) (>= 3.5)
+ * [boost](http://www.boost.org/) (>= 1.61)
  * [jamoma core](https://github.com/jamoma/JamomaCore) (_project compile without, but it's required by the API used for execution ..._)
 
-Your compiler need to be C++11 compliant (gcc5.x should work).
+Your compiler need to be C++14 compliant (gcc >= 5.1 or clang >= 3.5 should work).
+What does **not** work : 
+- GCC 4.9 may build but produces buggy binaries.
+- MSVC (as of Visual Studio 2015 Update 2) does not work.
 
 ## Debian-like systems
 
