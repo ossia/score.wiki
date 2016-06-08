@@ -61,7 +61,25 @@ Or
 
 ## Build on windows 
 
-Follow https://github.com/OSSIA/i-score/blob/master/appveyor.yml ; else you have to rebuild Qt from source since it only ships with unsupported compiler on windows. 
+Download and extract : https://www.dropbox.com/s/4hc09x926sa6w2k/iscore-windows-sdk.7z
+in c:\projects ; download and extract Boost 1.61 in c:\Libraries 
+
+A batch script (inspired from what Appveyor does) could then look like this : 
+
+```
+set QTDIR=c:\projects\i-score\iscore-windows-sdk\qt-5.6
+set MINGW=c:\projects\i-score\iscore-windows-sdk\mingw32
+set BOOST_ROOT=c:\Libraries\boost_1_61_0
+set JAMOMA_ROOT=c:\projects\i-score\iscore-windows-sdk\jamoma
+set CMAKE_PATH=c:\projects\i-score\iscore-windows-sdk\cmake
+
+mkdir build
+cd build
+set PATH=%CMAKE_PATH%\bin;%QTDIR%\bin;%MINGW%\bin;
+cmake -G"MinGW Makefiles" -DCMAKE_TOOLCHAIN_FILE=CMake/Configurations/travis/appveyor-mingw-static-release.toolchain -DISCORE_CONFIGURATION=appveyor-mingw-static-release -DISCORE_SDK_PATH=c:/projects/i-score/iscore-windows-sdk ../i-score
+cmake --build . --target all_unity -- -j8
+cpack
+```
 
 ## Sanitization 
 
