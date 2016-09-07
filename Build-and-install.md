@@ -4,7 +4,6 @@ To build, you will need the following dependencies :
  * [qt5](http://www.qt.io/) (>= 5.6)
  * [cmake](https://cmake.org/) (>= 3.5)
  * [boost](http://www.boost.org/) (>= 1.61)
- * [jamoma core](https://github.com/jamoma/JamomaCore) (_project compile without, but it's required by the API used for execution ..._)
 
 Your compiler need to be C++14 compliant (gcc >= 5.1 or clang >= 3.5 should work).
 What does **not** work : 
@@ -24,14 +23,6 @@ _see below for CMake options_
 Here is a complete procedure to build i-score on a fresh installed Ubuntu 16.04 :
 
     sudo apt install g++ libxml2-dev ninja libboost-dev qt5-default qtbase5-dev-tools qtdeclarative5-dev libqt5svg5-dev libqt5websockets5-dev git cmake libportmidi0 libasound2
-    git clone https://github.com/Jamoma/JamomaCore --depth=1
-
-    mkdir jamoma-build
-    cd jamoma-build
-    cmake ../JamomaCore
-    cmake --build . --target package -- -j8
-    sudo dpkg -i JamomaCore-0.6-dev-Linux.deb 
-    cd ..
 
     git clone https://github.com/OSSIA/i-score
     cd i-score
@@ -39,7 +30,7 @@ Here is a complete procedure to build i-score on a fresh installed Ubuntu 16.04 
     cd ..
     mkdir i-score-build
     cd i-score-build
-    cmake ../i-score -DISCORE_CONFIGURATION=static-release -DCMAKE_PREFIX_PATH=/usr/local/jamoma/share/cmake/Jamoma
+    cmake ../i-score
     cmake --build . -- -j8
 
 ### run :
@@ -64,13 +55,13 @@ Or
 Download and extract : https://www.dropbox.com/s/4hc09x926sa6w2k/iscore-windows-sdk.7z
 in c:\projects ; download and extract Boost 1.61 in c:\Libraries 
 
-A batch script (inspired from what Appveyor does) could then look like this : 
+A batch script (inspired from what Appveyor does) could then look like this, for MinGW : 
+(Please use MinGW at least v 5.3, v4.9 would silently miscompile i-score. MSVC2015 also works from Update 3.).
 
 ```
-set QTDIR=c:\projects\i-score\iscore-windows-sdk\qt-5.6
+set QTDIR=c:\projects\i-score\iscore-windows-sdk\qt-5.7
 set MINGW=c:\projects\i-score\iscore-windows-sdk\mingw32
 set BOOST_ROOT=c:\Libraries\boost_1_61_0
-set JAMOMA_ROOT=c:\projects\i-score\iscore-windows-sdk\jamoma
 set CMAKE_PATH=c:\projects\i-score\iscore-windows-sdk\cmake
 
 mkdir build
