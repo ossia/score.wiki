@@ -6,9 +6,12 @@ To build, you will need the following dependencies :
  * [boost](http://www.boost.org/) (>= 1.61)
 
 Your compiler need to be C++14 compliant (gcc >= 5.1 or clang >= 3.5 should work).
+
+MSVC as of Visual Studio 2015 Update 3 is (mostly) able to build i-score, even if it means restricting a bit `constexpr`and deduced-arguments in lambda-functions. It is now the standard way to build i-score on Windows.
+
 What does **not** work : 
 - GCC 4.9 may build but produces buggy binaries.
-- MSVC (as of Visual Studio 2015 Update 2) does not work.
+- MSVC (as of Visual Studio 2015 Update 2) does not work. 
 
 ## Debian-like systems
 
