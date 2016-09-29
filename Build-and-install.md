@@ -27,10 +27,7 @@ Here is a complete procedure to build i-score on a fresh installed Ubuntu 16.04 
 
     sudo apt install g++ libxml2-dev ninja libboost-dev qt5-default qtbase5-dev-tools qtdeclarative5-dev libqt5svg5-dev libqt5websockets5-dev git cmake libportmidi0 libasound2
 
-    git clone https://github.com/OSSIA/i-score
-    cd i-score
-    git submodule update --init --recursive
-    cd ..
+    git clone --recursive https://github.com/OSSIA/i-score
     mkdir i-score-build
     cd i-score-build
     cmake ../i-score
