@@ -1,9 +1,10 @@
 #Build
 ## Dependencies
 To build, you will need the following dependencies : 
- * [qt5](http://www.qt.io/) (>= 5.6)
- * [cmake](https://cmake.org/) (>= 3.5)
- * [boost](http://www.boost.org/) (>= 1.61)
+ * [Qt 5](http://www.qt.io/) (>= 5.6)
+ * [CMake](https://cmake.org/) (>= 3.5)
+ * [Boost](http://www.boost.org/) (>= 1.62)
+ * A **recursive** clone of the i-score repository : `git clone --recursive https://github.com/OSSIA/i-score`
 
 Your compiler need to be C++14 compliant (gcc >= 5.1 or clang >= 3.5 should work).
 
@@ -25,19 +26,24 @@ _see below for CMake options_
 ### Ubuntu 16.04
 Here is a complete procedure to build i-score on a fresh installed Ubuntu 16.04 :
 
+1. First install the dependencies: 
+    ```
     sudo apt install g++ libxml2-dev ninja libboost-dev qt5-default qtbase5-dev-tools qtdeclarative5-dev libqt5svg5-dev libqt5websockets5-dev git cmake libportmidi0 libasound2
+    ```
 
-    git clone --recursive https://github.com/OSSIA/i-score
+2. Then build: 
+    ```
     mkdir i-score-build
     cd i-score-build
     cmake ../i-score
     cmake --build . -- -j8
+    ```
 
-### run :
+### Run :
  
     $ ./i-score
 
-## OSX :
+## macOS :
 
 There is a build.sh script at the root of the repo. 
 So either : 
@@ -50,7 +56,34 @@ Or
     ./build.sh release
     open build/i-score.app
 
-## Build on windows 
+For more complex build options, it is advised to use [Homebrew](http://brew.sh/):
+
+1. Install XCode from the App Store
+2. Install Homebrew (or if it is already installed, do `brew update && brew upgrade`
+3. Install required packages : `brew install boost cmake qt5`. This may take a while (ten to fifteen minutes).
+4. Run the same steps than Step 2 for Ubuntu.
+
+## Build on Windows with MSVC
+
+This requires at least Visual Studio 2015 Update 3, freely available from Microsoft's website.
+
+First, install the dependencies with the mechanism of your choice.
+
+Then, on a command shell, run : 
+```
+mkdir i-score-build
+cd i-score-build
+cmake ../i-score -DISCORE_CONFIGURATION=static -DBOOST_ROOT=path/to/boost -DCMAKE_PREFIX_PATH=path/to/Qt5Config.cmake 
+cmake --build . --target package
+``` 
+
+The relevant folders are : 
+* For boost : the path to the folder contained in the archive downloaded, for instance c:\Libraries\boost_1_62_0 ; it should contain `boost`, `libs`, `doc` subfolders. e.g. `-DBOOST_ROOT=c:/Libraries/boost_1_62_0`.
+* For Qt : the path to the `Qt5Config.cmake`, e.g. `-DCMAKE_PREFIX_PATH=c:/Libraries/Qt/5.7/msvc2015/lib/cmake/Qt5`.
+
+This creates an installable package, install it and run i-score from your desktop. Else you have to copy the Qt DLLs and plug-ins to the folder where `i-score.exe` was built.
+
+## Build on Windows with MinGW (deprecated)
 
 Download and extract : https://www.dropbox.com/s/4hc09x926sa6w2k/iscore-windows-sdk.7z
 in c:\projects ; download and extract Boost 1.61 in c:\Libraries 
