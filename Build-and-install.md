@@ -16,28 +16,51 @@ What does **not** work :
 
 ## Debian-like systems
 
-    sudo apt install cmake qtbase5-dev qtdeclarative5-dev qttools5-dev libqt5svg5-dev libboost-dev build-essential g++
+### Ubuntu 14.04 [[deprecated]]
+
+#### Dependencies 
+
+    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
+    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
+    tar xaf boost_1_62_0.tar.bz2
+    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
+    sudo add-apt-repository ppa:beineri/opt-qt57-trusty -y
+    sudo apt update
+    sudo apt -y install g++-6 qt-latest
+
+#### Build 
+
     mkdir -p build_folder
     cd build_folder
-    cmake path/to/i-score/repo
-    make -j4
-_see below for CMake options_
+    ../cmake-3.6.3-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
+    ninja
 
 ### Ubuntu 16.04
-Here is a complete procedure to build i-score on a fresh installed Ubuntu 16.04 :
 
-1. First install the dependencies: 
-    ```
-    sudo apt install g++ libxml2-dev ninja libboost-dev qt5-default qtbase5-dev-tools qtdeclarative5-dev libqt5svg5-dev libqt5websockets5-dev git cmake libportmidi0 libasound2
-    ```
+    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
+    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
+    tar xaf boost_1_62_0.tar.bz2
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
+    sudo add-apt-repository ppa:beineri/opt-qt57-xenial -y
+    sudo apt update
+    sudo apt install git wget ninja-build libportmidi0 libasound-dev g++-6 qt-latest
 
-2. Then build: 
-    ```
-    mkdir i-score-build
-    cd i-score-build
-    cmake ../i-score
-    cmake --build . -- -j8
-    ```
+    mkdir -p build_folder
+    cd build_folder
+    ../cmake-3.6.3-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
+    ninja
+
+### Ubuntu 16.10
+
+    sudo apt install cmake libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev
+
+    mkdir -p build_folder
+    cd build_folder
+    cmake path/to/i-score
+    make -j4
 
 ### Run :
  
