@@ -20,15 +20,17 @@ What does **not** work :
 
 #### Dependencies 
 
-    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
-    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
-    tar xaf boost_1_62_0.tar.bz2
+    sudo apt update
     sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
     sudo add-apt-repository ppa:beineri/opt-qt57-trusty -y
     sudo apt update
     sudo apt -y install g++-6 qt-latest
+
+    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
+    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
+    tar xaf boost_1_62_0.tar.bz2
 
 #### Build 
 
@@ -41,14 +43,15 @@ What does **not** work :
 
 #### Dependencies 
 
-    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
-    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
-    tar xaf boost_1_62_0.tar.bz2
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
     sudo add-apt-repository ppa:beineri/opt-qt57-xenial -y
     sudo apt update
     sudo apt install git wget ninja-build libportmidi0 libasound-dev g++-6 qt-latest
+
+    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
+    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
+    tar xaf boost_1_62_0.tar.bz2
 
 #### Build 
 
