@@ -16,11 +16,11 @@ What does **not** work :
 
 ## Debian-like systems
 
-    $ sudo apt-get install cmake qtbase5-dev qtdeclarative5-dev qttools5-dev libqt5svg5-dev libboost-dev build-essentials g++
-    $ mkdir -p build_folder
-    $ cd build_folder
-    $ cmake path/to/i-score/repo
-    $ make -j4
+    sudo apt install cmake qtbase5-dev qtdeclarative5-dev qttools5-dev libqt5svg5-dev libboost-dev build-essentials g++
+    mkdir -p build_folder
+    cd build_folder
+    cmake path/to/i-score/repo
+    make -j4
 _see below for CMake options_
 
 ### Ubuntu 16.04
