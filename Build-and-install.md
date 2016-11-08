@@ -21,7 +21,7 @@ What does **not** work :
 #### Dependencies 
 
     sudo apt update
-    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev
+    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
     sudo add-apt-repository ppa:beineri/opt-qt57-trusty -y
     sudo apt update
@@ -44,7 +44,7 @@ What does **not** work :
 #### Dependencies 
 
     sudo apt update
-    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev
+    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
     sudo add-apt-repository ppa:beineri/opt-qt57-xenial -y
     sudo apt update
@@ -66,7 +66,7 @@ What does **not** work :
 
 #### Dependencies 
 
-    sudo apt -y install cmake ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev
+    sudo apt -y install git cmake ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev
 
 #### Build 
 
