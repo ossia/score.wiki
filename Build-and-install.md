@@ -16,7 +16,7 @@ What does **not** work :
 
 ## Debian-like systems
 
-### Ubuntu 14.04 [[deprecated]]
+### Ubuntu 14.04 
 
 #### Dependencies 
 
