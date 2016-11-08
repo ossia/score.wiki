@@ -75,7 +75,7 @@ What does **not** work :
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja path/to/i-score
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ path/to/i-score
     ninja
 
 ### Run :
