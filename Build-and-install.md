@@ -39,6 +39,8 @@ What does **not** work :
 
 ### Ubuntu 16.04
 
+#### Dependencies 
+
     wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
     tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
     wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
@@ -48,6 +50,8 @@ What does **not** work :
     sudo apt update
     sudo apt install git wget ninja-build libportmidi0 libasound-dev g++-6 qt-latest
 
+#### Build 
+
     mkdir -p build_folder
     cd build_folder
     ../cmake-3.6.3-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
@@ -55,7 +59,11 @@ What does **not** work :
 
 ### Ubuntu 16.10
 
+#### Dependencies 
+
     sudo apt install cmake libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev
+
+#### Build 
 
     mkdir -p build_folder
     cd build_folder
