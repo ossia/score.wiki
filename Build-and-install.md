@@ -43,10 +43,12 @@ What does **not** work :
 
 #### Dependencies 
 
+    sudo apt update
+    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
     sudo add-apt-repository ppa:beineri/opt-qt57-xenial -y
     sudo apt update
-    sudo apt install git wget ninja-build libportmidi0 libasound-dev g++-6 qt-latest
+    sudo apt -y install g++-6 qt-latest
 
     wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
     tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
@@ -64,14 +66,14 @@ What does **not** work :
 
 #### Dependencies 
 
-    sudo apt install cmake libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev
+    sudo apt -y install cmake ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake path/to/i-score
-    make -j4
+    cmake -GNinja path/to/i-score
+    ninja
 
 ### Run :
  
