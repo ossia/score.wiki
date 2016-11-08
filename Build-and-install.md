@@ -44,7 +44,7 @@ What does **not** work :
 #### Dependencies 
 
     sudo apt update
-    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev
+    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev bzip2
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
     sudo add-apt-repository ppa:beineri/opt-qt57-xenial -y
     sudo apt update
