@@ -99,16 +99,13 @@ By :
 
 Then : 
 
-    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-6 libportmidi0 libasound-dev mesa-common-dev
-
-    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
-    tar xaf boost_1_62_0.tar.bz2
+    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-6 libportmidi0 libasound-dev mesa-common-dev libboost-dev
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 path/to/i-score
+    cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 path/to/i-score
     ninja
 
 ### Run :
