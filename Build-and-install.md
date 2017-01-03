@@ -101,6 +101,10 @@ Then :
 
     sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-6 libportmidi0 libasound-dev mesa-common-dev libboost-dev
 
+#### Building Qt for EGL (optional) 
+
+    configure -ltcg -opensource -release -confirm-license -nomake tests -nomake examples -opengl es2 -device linux-rpi3-g++ -prefix /opt/qt5-rpi3 -static -v -device-option CROSS_COMPILE=/usr/bin/ -optimized-qmake -skip qtwayland -skip webkit -skip wayland -skip qtscript -skip qtwebkit
+
 #### Build 
 
     mkdir -p build_folder
