@@ -5,19 +5,21 @@ To build, you will need the following dependencies :
  * [CMake](https://cmake.org/) (>= 3.5)
  * [Boost](http://www.boost.org/) (>= 1.62)
  * A **recursive** clone of the i-score repository : `git clone --recursive https://github.com/OSSIA/i-score`. 
-**Important:** do not use the source releases produced by GitHub : they do not have the submodules and compiling with them won't work.
 
+**Important:** do not use the source releases produced by GitHub : 
+they do not have the submodules and compiling with them won't work.
 
+Your compiler need to be **C++14** compliant (gcc >= 6.1 or clang >= 3.5 should work).
 
-Your compiler need to be C++14 compliant (gcc >= 5.1 or clang >= 3.5 should work).
-
-MSVC as of Visual Studio 2015 Update 3 is (mostly) able to build i-score, even if it means restricting a bit `constexpr`and deduced-arguments in lambda-functions. It is now the standard way to build i-score on Windows.
+MSVC as of Visual Studio 2015 Update 3 is (mostly) able to build i-score, 
+even if it means restricting a bit `constexpr`and deduced-arguments in lambda-functions. 
+It is now the standard way to build i-score on Windows.
 
 What does **not** work : 
 - GCC 4.9 may build but produces buggy binaries.
 - MSVC (as of Visual Studio 2015 Update 2) does not work. 
 
-## Debian-like systems
+## Debian-like systems
 
 ### Ubuntu 14.04 
 
@@ -30,16 +32,16 @@ What does **not** work :
     sudo apt update
     sudo apt -y install g++-6 qt-latest
 
-    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
-    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
-    tar xaf boost_1_62_0.tar.bz2
+    wget https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz
+    tar xaf cmake-3.7.1-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.63.0/boost_1_63_0.tar.bz2
+    tar xaf boost_1_63_0.tar.bz2
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.6.3-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
+    ../cmake-3.7.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
     ninja
 
 ### Ubuntu 16.04
@@ -53,16 +55,16 @@ What does **not** work :
     sudo apt update
     sudo apt -y install g++-6 qt-latest
 
-    wget https://cmake.org/files/v3.6/cmake-3.6.3-Linux-x86_64.tar.gz
-    tar xaf cmake-3.6.3-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
-    tar xaf boost_1_62_0.tar.bz2
+    wget https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz
+    tar xaf cmake-3.7.1-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.63.0/boost_1_63_0.tar.bz2
+    tar xaf boost_1_63_0.tar.bz2
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.6.3-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
+    ../cmake-3.7.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
     ninja
 
 ### Ubuntu 16.10
@@ -71,14 +73,14 @@ What does **not** work :
 
     sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev
 
-    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
-    tar xaf boost_1_62_0.tar.bz2
+    wget http://downloads.sourceforge.net/project/boost/boost/1.63.0/boost_1_63_0.tar.bz2
+    tar xaf boost_1_63_0.tar.bz2
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_62_0/ path/to/i-score
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/ path/to/i-score
     ninja
 
 ### Run :
@@ -103,10 +105,6 @@ By :
 Then : 
 
     sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-6 libportmidi0 libasound-dev mesa-common-dev libboost-dev
-
-#### Building Qt for EGL (optional) 
-
-    configure -ltcg -opensource -release -confirm-license -nomake tests -nomake examples -opengl es2 -device linux-rpi3-g++ -prefix /opt/qt5-rpi3 -static -v -device-option CROSS_COMPILE=/usr/bin/ -optimized-qmake -skip qtwayland -skip webkit -skip wayland -skip qtscript -skip qtwebkit
 
 #### Build 
 
@@ -154,7 +152,7 @@ cmake --build . --target package
 ``` 
 
 The relevant folders are : 
-* For boost : the path to the folder contained in the archive downloaded, for instance c:\Libraries\boost_1_62_0 ; it should contain `boost`, `libs`, `doc` subfolders. e.g. `-DBOOST_ROOT=c:/Libraries/boost_1_62_0`.
+* For boost : the path to the folder contained in the archive downloaded, for instance c:\Libraries\boost_1_63_0 ; it should contain `boost`, `libs`, `doc` subfolders. e.g. `-DBOOST_ROOT=c:/Libraries/boost_1_63_0`.
 * For Qt : the path to the `Qt5Config.cmake`, e.g. `-DCMAKE_PREFIX_PATH=c:/Libraries/Qt/5.7/msvc2015/lib/cmake/Qt5`.
 
 This creates an installable package, install it and run i-score from your desktop. Else you have to copy the Qt DLLs and plug-ins to the folder where `i-score.exe` was built.
@@ -170,7 +168,7 @@ A batch script (inspired from what Appveyor does) could then look like this, for
 ```
 set QTDIR=c:\projects\i-score\iscore-windows-sdk\qt-5.7
 set MINGW=c:\projects\i-score\iscore-windows-sdk\mingw32
-set BOOST_ROOT=c:\Libraries\boost_1_61_0
+set BOOST_ROOT=c:\Libraries\boost_1_63_0
 set CMAKE_PATH=c:\projects\i-score\iscore-windows-sdk\cmake
 
 mkdir build
