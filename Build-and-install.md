@@ -87,6 +87,11 @@ What does **not** work :
  
     $ ./i-score
 
+NOTE : if you installed Qt with Qt installer instead of your distro package manager, then you may need to specify where Cmake should look for Qt with, for example :
+
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.8/gcc_64/lib/cmake  ../i-score/
+
+You need to point to the `cmake` directory under the right Qt version.
 
 ### Raspberry Pi
 
