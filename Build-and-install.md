@@ -1,7 +1,7 @@
 #Build
 ## Dependencies
 To build, you will need the following dependencies : 
- * [Qt 5](http://www.qt.io/) (>= 5.6)
+ * [Qt 5](http://www.qt.io/) (>= 5.7)
  * [CMake](https://cmake.org/) (>= 3.5)
  * [Boost](http://www.boost.org/) (>= 1.62)
  * A **recursive** clone of the i-score repository : `git clone --recursive https://github.com/OSSIA/i-score`. 
