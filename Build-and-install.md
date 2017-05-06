@@ -184,6 +184,16 @@ cmake --build . --target all_unity -- -j8
 cpack
 ```
 
+## Android
+
+Configure Qt5 : 
+
+    ../qt5/configure -opensource -confirm-license -xplatform android-clang -nomake tests -nomake examples -android-ndk /opt/android-ndk-r14b -android-sdk /opt/android-sdk -android-arch armeabi-v7a -no-warnings-are-errors -opengl es2 -opengles3 -android-ndk-platform android-22 -prefix /opt/qt-android 
+
+CMake : 
+
+    cmake ~/i-score -DCMAKE_TOOLCHAIN_FILE=~/i-score/API/CMake/android_toolchain.cmake -DCMAKE_PREFIX_PATH=/opt/qt-android/lib/cmake/Qt5  -DISCORE_CONFIGURATION=android-debug -DISCORE_PLAYER=1 -Wno-dev -DOSSIA_PROTOCOL_MIDI=0
+
 ## Sanitization 
 
     clang-tidy -p ~/iscore-tidy/compile_commands.json  base/**/*.cpp --header-filter=base/ 
