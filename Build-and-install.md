@@ -1,7 +1,7 @@
 #Build
 ## Dependencies
 To build, you will need the following dependencies : 
- * [Qt 5](http://www.qt.io/) (>= 5.7)
+ * [Qt 5](http://www.qt.io/) (>= 5.8)
  * [CMake](https://cmake.org/) (>= 3.5)
  * [Boost](http://www.boost.org/) (>= 1.62)
  * A **recursive** clone of the i-score repository : `git clone --recursive https://github.com/OSSIA/i-score`. 
@@ -16,8 +16,8 @@ even if it means restricting a bit `constexpr`and deduced-arguments in lambda-fu
 It is now the standard way to build i-score on Windows.
 
 What does **not** work : 
-- GCC 4.9 may build but produces buggy binaries.
-- MSVC (as of Visual Studio 2015 Update 2) does not work. 
+- GCC < 6.
+- MSVC < 2015 Update 3. 
 
 ## Debian-like systems
 
@@ -41,7 +41,7 @@ What does **not** work :
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.7.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
+    ../cmake-3.781-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt58/lib/cmake/Qt5 ../i-score
     ninja
 
 ### Ubuntu 16.04
@@ -51,7 +51,7 @@ What does **not** work :
     sudo apt update
     sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev bzip2 libavahi-compat-libdnssd-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
-    sudo add-apt-repository ppa:beineri/opt-qt57-xenial -y
+    sudo add-apt-repository ppa:beineri/opt-qt58-xenial -y
     sudo apt update
     sudo apt -y install g++-6 qt-latest
 
@@ -64,7 +64,7 @@ What does **not** work :
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.7.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt57/lib/cmake/Qt5 ../i-score
+    ../cmake-3.8.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt58/lib/cmake/Qt5 ../i-score
     ninja
 
 ### Ubuntu 16.10
@@ -73,14 +73,14 @@ What does **not** work :
 
     sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev
 
-    wget http://downloads.sourceforge.net/project/boost/boost/1.63.0/boost_1_63_0.tar.bz2
-    tar xaf boost_1_63_0.tar.bz2
+    wget http://downloads.sourceforge.net/project/boost/boost/1.64.0/boost_1_64_0.tar.bz2
+    tar xaf boost_1_64_0.tar.bz2
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/ path/to/i-score
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/ path/to/i-score
     ninja
 
 ### Run :
