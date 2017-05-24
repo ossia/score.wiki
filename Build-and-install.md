@@ -26,16 +26,16 @@ What does **not** work :
 #### Dependencies 
 
     sudo apt update
-    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev
+    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
-    sudo add-apt-repository ppa:beineri/opt-qt57-trusty -y
+    sudo add-apt-repository ppa:beineri/opt-qt58-trusty -y
     sudo apt update
     sudo apt -y install g++-6 qt-latest
 
-    wget https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz
-    tar xaf cmake-3.7.1-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.63.0/boost_1_63_0.tar.bz2
-    tar xaf boost_1_63_0.tar.bz2
+    wget https://cmake.org/files/v3.8/cmake-3.8.1-Linux-x86_64.tar.gz
+    tar xaf cmake-3.8.1-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.64.0/boost_1_64_0.tar.bz2
+    tar xaf boost_1_64_0.tar.bz2
 
 #### Build 
 
@@ -49,16 +49,16 @@ What does **not** work :
 #### Dependencies 
 
     sudo apt update
-    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev bzip2
+    sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev bzip2 libavahi-compat-libdnssd-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
     sudo add-apt-repository ppa:beineri/opt-qt57-xenial -y
     sudo apt update
     sudo apt -y install g++-6 qt-latest
 
-    wget https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz
-    tar xaf cmake-3.7.1-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.63.0/boost_1_63_0.tar.bz2
-    tar xaf boost_1_63_0.tar.bz2
+    wget https://cmake.org/files/v3.8/cmake-3.8.1-Linux-x86_64.tar.gz
+    tar xaf cmake-3.8.1-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.64.0/boost_1_64_0.tar.bz2
+    tar xaf boost_1_64_0.tar.bz2
 
 #### Build 
 
@@ -71,7 +71,7 @@ What does **not** work :
 
 #### Dependencies 
 
-    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev
+    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev
 
     wget http://downloads.sourceforge.net/project/boost/boost/1.63.0/boost_1_63_0.tar.bz2
     tar xaf boost_1_63_0.tar.bz2
@@ -89,7 +89,7 @@ What does **not** work :
 
 NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where Cmake should look for Qt with, for example :
 
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_63_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.8/gcc_64/lib/cmake  ../i-score/
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.8/gcc_64/lib/cmake  ../i-score/
 
 You need to point to the `cmake` directory under the right Qt version.
 
@@ -109,7 +109,7 @@ By :
 
 Then : 
 
-    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-6 libportmidi0 libasound-dev mesa-common-dev libboost-dev
+    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-6 libportmidi0 libasound-dev mesa-common-dev libboost-dev libavahi-compat-libdnssd-dev
 
 #### Build 
 
