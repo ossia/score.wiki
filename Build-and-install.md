@@ -1,4 +1,7 @@
-#Build
+# Build
+
+This page describes how to build i-score on various operating systems.
+
 ## Dependencies
 To build, you will need the following dependencies : 
  * [Qt 5](http://www.qt.io/) (>= 5.8)
