@@ -17,10 +17,18 @@ Or Visual Studio :
 
 Where `[...]` are the various CMake options to pass : 
 
- * The path to Boost (-DBOOST_ROOT=/Users/theUser/boost_1_64_0)
- * The path to Qt (-DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.8.1/lib/cmake/Qt5)
+ * The path to Boost (for instance `-DBOOST_ROOT=/Users/theUser/boost_1_64_0` or `-DBOOST_ROOT=c:/boost_1_64_0`)
+ * The path to Qt (for instance `-DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.8.1/lib/cmake/Qt5` or `-DCMAKE_PREFIX_PATH=c:/Qt/5.8/msvc2017/lib/cmake/2015`)
  * Other options
  
+### Build configuration
+
+i-score supports multiple build configurations, located in the folder [CMake/Configurations](https://github.com/OSSIA/i-score/tree/master/CMake/Configurations/travis) and its subfolders.
+
+The default configuration is `developer` which builds everything in debug mode.
+Other configurations are available, e.g. to make releases, to build for specific compilers / platforms, to use or not static plug-ins, to add additional warnings / analysis passes, etc. 
+
+The build configuration can be set as a CMake option: `-DISCORE_CONFIGURATION=static-release` for instance.
 
 # Useful information
 
