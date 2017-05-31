@@ -8,6 +8,8 @@
 
 [[Build and install]]
 
+[[Contributing]]
+
 ### Design Pattern
 [[Object models]]
 
