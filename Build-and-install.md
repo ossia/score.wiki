@@ -189,13 +189,44 @@ cpack
 
 ## Android
 
-Configure Qt5 : 
+Clone qt5 from git : 
 
-    ../qt5/configure -opensource -confirm-license -xplatform android-clang -nomake tests -nomake examples -android-ndk /opt/android-ndk-r14b -android-sdk /opt/android-sdk -android-arch armeabi-v7a -no-warnings-are-errors -opengl es2 -opengles3 -android-ndk-platform android-22 -prefix /opt/qt-android 
+    git clone https://github.com/qt/qt5
+    cd qt5
+    git submodule update --init --recursive 
 
-CMake : 
+Apply the following patch : https://bugreports.qt.io/browse/QTBUG-60455
+if it has not been merged, in the folder qt5/qtbase : 
 
+    cd qt5/qtbase
+    git-apply 0001-Android-....patch    
+
+Configure and build Qt5 : 
+
+    ../qt5/configure -opensource -confirm-license -xplatform 'android-clang-libc++' -nomake tests -nomake examples -android-ndk /opt/android-ndk-r14b -android-sdk /opt/android/sdk -android-arch armeabi-v7a -no-warnings-are-errors -opengl es2 -opengles3 -android-ndk-platform android-22 -prefix /opt/qt-android
+
+    make -j8
+    make install
+
+Build the player library : 
+
+    cd ~/build
     cmake ~/i-score -DCMAKE_TOOLCHAIN_FILE=~/i-score/API/CMake/android_toolchain.cmake -DCMAKE_PREFIX_PATH=/opt/qt-android/lib/cmake/Qt5  -DISCORE_CONFIGURATION=android-debug -DISCORE_PLAYER=1 -Wno-dev -DOSSIA_PROTOCOL_MIDI=0
+
+Put the library in the correct folder : 
+
+    mkdir -p /opt/qt-android/qml/Ossia/
+    ln -s ~/i-score/API/OSSIA/ossia-qml/Ossia/*.qml  /opt/qt-android/qml/Ossia/
+    cp ~/i-score/API/OSSIA/ossia-qml/Ossia/qmldir  /opt/qt-android/qml/Ossia/
+    ln -s ~/build/libiscore_player_plugin.so /opt/qt-android/qml/Ossia/
+
+Change the name of the library in the qmldir (iscore_player_plugin instead of ossia) 
+
+To run with QtCreator, add the following library in the android build : 
+
+    /opt/android-ndk-r14b/sources/cxx-stl/llvm-libc++/libs/armeabi-v7a/libc++_shared.so
+
+(adapt the architecture, paths, etc... for your phone / tablet)
 
 ## Sanitization 
 
