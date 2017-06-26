@@ -201,9 +201,11 @@ if it has not been merged, in the folder qt5/qtbase :
     cd qt5/qtbase
     git-apply 0001-Android-....patch    
 
+Also include <QtMath> in `qtbase/src/plugins/platforms/android/androidjniinput.cpp`.
+
 Configure and build Qt5 : 
 
-    ../qt5/configure -opensource -confirm-license -xplatform 'android-clang-libc++' -nomake tests -nomake examples -android-ndk /opt/android-ndk-r14b -android-sdk /opt/android/sdk -android-arch armeabi-v7a -no-warnings-are-errors -opengl es2 -opengles3 -android-ndk-platform android-22 -prefix /opt/qt-android
+    ../qt5/configure -opensource -confirm-license -xplatform 'android-clang-libc++' -nomake tests -nomake examples -android-ndk /opt/android-ndk-r15b -android-sdk /opt/android/sdk -android-arch armeabi-v7a -no-warnings-are-errors -opengl es2 -opengles3 -android-ndk-platform android-22 -prefix /opt/qt-android
 
     make -j8
     make install
