@@ -155,7 +155,7 @@ Then, on a command shell, run :
 ```
 mkdir i-score-build
 cd i-score-build
-cmake ../i-score -DISCORE_CONFIGURATION=static -DBOOST_ROOT=path/to/boost -DCMAKE_PREFIX_PATH=path/to/Qt5Config.cmake 
+cmake -T host=x64 -A x64 ../i-score -DISCORE_CONFIGURATION=static -DBOOST_ROOT=path/to/boost -DCMAKE_PREFIX_PATH=path/to/Qt5Config.cmake 
 cmake --build . --target package
 ``` 
 
