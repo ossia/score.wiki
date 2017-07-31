@@ -201,7 +201,7 @@ if it has not been merged, in the folder qt5/qtbase :
     cd qt5/qtbase
     git-apply 0001-Android-....patch    
 
-Also include <QtMath> in `qtbase/src/plugins/platforms/android/androidjniinput.cpp`.
+Also add `#include <QtMath>` in `qtbase/src/plugins/platforms/android/androidjniinput.cpp`.
 
 Configure and build Qt5 : 
 
