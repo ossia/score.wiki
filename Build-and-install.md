@@ -4,20 +4,21 @@ This page describes how to build i-score on various operating systems.
 
 ## Dependencies
 To build, you will need the following dependencies : 
- * [Qt 5](http://www.qt.io/) (>= 5.8)
- * [CMake](https://cmake.org/) (>= 3.5)
- * [Boost](http://www.boost.org/) (>= 1.62)
+ * [Qt 5](http://www.qt.io/) (>= 5.9)
+ * [CMake](https://cmake.org/) (>= 3.9)
+ * [Boost](http://www.boost.org/) (>= 1.65)
  * (optional) FFMPEG (http://www.ffmpeg.org) (>= 3.3)
  * A **recursive** clone of the i-score repository : `git clone --recursive https://github.com/OSSIA/i-score`. 
 
 **Important:** do not use the source releases produced by GitHub : 
 they do not have the submodules and compiling with them won't work.
 
-Your compiler need to be **C++14** compliant (gcc >= 6.1 or clang >= 3.5 should work).
+Your compiler need to be recent; supported compilers are:  
+* gcc >= 7.2
+* clang >= 4.0
+* Xcode >= 8.3
+* Visual Studio 2017 Update 3
 
-MSVC as of Visual Studio 2015 Update 3 is (mostly) able to build i-score, 
-even if it means restricting a bit `constexpr`and deduced-arguments in lambda-functions. 
-It is now the standard way to build i-score on Windows.
 
 What does **not** work : 
 - GCC < 6.
@@ -32,20 +33,20 @@ What does **not** work :
     sudo apt update
     sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
-    sudo add-apt-repository ppa:beineri/opt-qt58-trusty -y
+    sudo add-apt-repository ppa:beineri/opt-qt591-trusty -y
     sudo apt update
-    sudo apt -y install g++-6 qt-latest
+    sudo apt -y install g++-7 qt-latest
 
-    wget https://cmake.org/files/v3.8/cmake-3.8.1-Linux-x86_64.tar.gz
-    tar xaf cmake-3.8.1-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.64.0/boost_1_64_0.tar.bz2
-    tar xaf boost_1_64_0.tar.bz2
+    wget https://cmake.org/files/v3.9/cmake-3.9.1-Linux-x86_64.tar.gz
+    tar xaf cmake-3.9.1-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.65.0/boost_1_65_0.tar.bz2
+    tar xaf boost_1_65_0.tar.bz2
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.781-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt58/lib/cmake/Qt5 ../i-score
+    ../cmake-3.9.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../i-score
     ninja
 
 ### Ubuntu 16.04
@@ -55,20 +56,20 @@ What does **not** work :
     sudo apt update
     sudo apt -y install software-properties-common git wget ninja-build libportmidi0 libasound-dev mesa-common-dev bzip2 libavahi-compat-libdnssd-dev
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
-    sudo add-apt-repository ppa:beineri/opt-qt58-xenial -y
+    sudo add-apt-repository ppa:beineri/opt-qt591-xenial -y
     sudo apt update
-    sudo apt -y install g++-6 qt-latest
+    sudo apt -y install g++-7 qt-latest
 
-    wget https://cmake.org/files/v3.8/cmake-3.8.1-Linux-x86_64.tar.gz
-    tar xaf cmake-3.8.1-Linux-x86_64.tar.gz
-    wget http://downloads.sourceforge.net/project/boost/boost/1.64.0/boost_1_64_0.tar.bz2
-    tar xaf boost_1_64_0.tar.bz2
+    wget https://cmake.org/files/v3.9/cmake-3.9.1-Linux-x86_64.tar.gz
+    tar xaf cmake-3.9.1-Linux-x86_64.tar.gz
+    wget http://downloads.sourceforge.net/project/boost/boost/1.65.0/boost_1_65_0.tar.bz2
+    tar xaf boost_1_65_0.tar.bz2
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.8.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 -DCMAKE_PREFIX_PATH=/opt/qt58/lib/cmake/Qt5 ../i-score
+    ../cmake-3.9.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../i-score
     ninja
 
 ### Ubuntu 16.10
@@ -77,14 +78,14 @@ What does **not** work :
 
     sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev
 
-    wget http://downloads.sourceforge.net/project/boost/boost/1.64.0/boost_1_64_0.tar.bz2
-    tar xaf boost_1_64_0.tar.bz2
+    wget http://downloads.sourceforge.net/project/boost/boost/1.65.0/boost_1_65_0.tar.bz2
+    tar xaf boost_1_65_0.tar.bz2
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/ path/to/i-score
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ path/to/i-score
     ninja
 
 ### Run :
@@ -93,7 +94,7 @@ What does **not** work :
 
 NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where Cmake should look for Qt with, for example :
 
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_64_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.8/gcc_64/lib/cmake  ../i-score/
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.9.1/gcc_64/lib/cmake  ../i-score/
 
 You need to point to the `cmake` directory under the right Qt version.
 
@@ -113,13 +114,13 @@ By :
 
 Then : 
 
-    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-6 libportmidi0 libasound-dev mesa-common-dev libboost-dev libavahi-compat-libdnssd-dev
+    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev g++-7 libportmidi0 libasound-dev mesa-common-dev libboost-dev libavahi-compat-libdnssd-dev
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-6 path/to/i-score
+    cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 path/to/i-score
     ninja
 
 ### Run :
@@ -237,4 +238,4 @@ To run with QtCreator, add the following library in the android build :
 
 ## Building FFmpeg on macOS: 
 
-    ./configure  --cc=clang --arch=x86_64 --cpu=x86_64 --extra-cflags="-arch x86_64" --extra-ldflags="-arch x86_64" --disable-doc --disable-ffmpeg --disable-ffplay --disable-ffserver --disable-debug --prefix=/opt/ffmpeg --extra-cflags="-mmacosx-version-min=10.9" --pkg-config-flags="--static"  --enable-nonfree --enable-gpl --enable-version3 --disable-x86asm
+    ./configure  --cc=clang --arch=x86_64 --cpu=x86_64 --extra-cflags="-arch x86_64" --extra-ldflags="-arch x86_64" --disable-doc --disable-ffmpeg --disable-ffplay --disable-ffserver --disable-debug --prefix=/opt/ffmpeg --extra-cflags="-mmacosx-version-min=10.9" --pkg-config-flags="--static" --enable-gpl --enable-version3 --disable-x86asm --disable-openssl --disable-protocols --disable-securetransport --disable-videotoolbox --disable-network --disable-iconv
