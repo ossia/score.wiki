@@ -7,6 +7,7 @@ To build, you will need the following dependencies :
  * [Qt 5](http://www.qt.io/) (>= 5.8)
  * [CMake](https://cmake.org/) (>= 3.5)
  * [Boost](http://www.boost.org/) (>= 1.62)
+ * (optional) FFMPEG (http://www.ffmpeg.org) (>= 3.3)
  * A **recursive** clone of the i-score repository : `git clone --recursive https://github.com/OSSIA/i-score`. 
 
 **Important:** do not use the source releases produced by GitHub : 
@@ -233,3 +234,7 @@ To run with QtCreator, add the following library in the android build :
 ## Sanitization 
 
     clang-tidy -p ~/iscore-tidy/compile_commands.json  base/**/*.cpp --header-filter=base/ 
+
+## Building FFmpeg on macOS: 
+
+    ./configure  --cc=clang --arch=x86_64 --cpu=x86_64 --extra-cflags="-arch x86_64" --extra-ldflags="-arch x86_64" --disable-doc --disable-ffmpeg --disable-ffplay --disable-ffserver --disable-debug --prefix=/opt/ffmpeg --extra-cflags="-mmacosx-version-min=10.9" --pkg-config-flags="--static"  --enable-nonfree --enable-gpl --enable-version3 --disable-x86asm
