@@ -1,6 +1,6 @@
-### Welcome to the i-score wiki!
+### Welcome to the score wiki!
 
-If you want to install i-score, you can get the latest version on the [release page](https://github.com/OSSIA/i-score/releases).
+If you want to install score, you can get the latest version on the [release page](https://github.com/OSSIA/score/releases).
 
 You can also build it. Find infos here : [[Build and install]].
 

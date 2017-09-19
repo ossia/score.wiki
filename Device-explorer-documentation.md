@@ -2,7 +2,7 @@
 
 ## Goal
 
-It's the representation of the remote objects i-score communicate with. Concretely it is a tree of addresses. Each  each address match to a parameters of the software or hardware that you wish to control.
+It's the representation of the remote objects score communicate with. Concretely it is a tree of addresses. Each  each address match to a parameters of the software or hardware that you wish to control.
 
 ## Use
 No need to have the real remote object connected, you can manage the addresses, create/remove devices, ...

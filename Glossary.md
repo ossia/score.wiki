@@ -22,7 +22,7 @@ The constraint is a local time master : launch processes, can force them to stop
 _About duration :_
 * When min = max, we talk about rigid constraint. Otherway it's flexible. 
 * min can be null, max inifinite
-* In i-score there's a default duration, used for displayed purpose AND for 'play from here' feature 
+* In score there's a default duration, used for displayed purpose AND for 'play from here' feature 
 
 ### Device
 We name 'Device' a remote object represented by list of readable/writable/listenable parameters. Example : a Max/MSP patch, a MIDI instrument. We represent a device as a tree of node that can be addresses.
@@ -56,7 +56,7 @@ Process View are displayed in a slot.
 Graphical element that contains one or many slots (one below the others), attached to a constraint.
 
 ### Scenario
-The base. It's the main process of i-score. It contains a temporal structure, made by states, events, constraints and timenodes.
+The base. It's the main process of score. It contains a temporal structure, made by states, events, constraints and timenodes.
 
 ### State
 Punctual object, it contains message that will be send when the state is played.

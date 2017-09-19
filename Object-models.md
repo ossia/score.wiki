@@ -1,4 +1,4 @@
-The approach in i-score is of document-based model.
+The approach in score is of document-based model.
 
 There are two cases of objects: 
 ### Heavy, QObject-descendants object models (like processes, constraints, events, etc.) which have signals, slots, etc.

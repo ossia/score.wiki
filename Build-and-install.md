@@ -1,6 +1,6 @@
 # Build
 
-This page describes how to build i-score on various operating systems.
+This page describes how to build score on various operating systems.
 
 ## Dependencies
 To build, you will need the following dependencies : 
@@ -8,7 +8,7 @@ To build, you will need the following dependencies :
  * [CMake](https://cmake.org/) (>= 3.9)
  * [Boost](http://www.boost.org/) (>= 1.65)
  * (optional) FFMPEG (http://www.ffmpeg.org) (>= 3.3)
- * A **recursive** clone of the i-score repository : `git clone --recursive https://github.com/OSSIA/i-score`. 
+ * A **recursive** clone of the score repository : `git clone --recursive https://github.com/OSSIA/score`. 
 
 **Important:** do not use the source releases produced by GitHub : 
 they do not have the submodules and compiling with them won't work.
@@ -46,7 +46,7 @@ What does **not** work :
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.9.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../i-score
+    ../cmake-3.9.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../score
     ninja
 
 ### Ubuntu 16.04
@@ -69,7 +69,7 @@ What does **not** work :
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.9.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../i-score
+    ../cmake-3.9.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../score
     ninja
 
 ### Ubuntu 16.10
@@ -85,16 +85,16 @@ What does **not** work :
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ path/to/i-score
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ path/to/score
     ninja
 
 ### Run :
  
-    $ ./i-score
+    $ ./score
 
 NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where Cmake should look for Qt with, for example :
 
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.9.1/gcc_64/lib/cmake  ../i-score/
+    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.9.1/gcc_64/lib/cmake  ../score/
 
 You need to point to the `cmake` directory under the right Qt version.
 
@@ -120,12 +120,12 @@ Then :
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 path/to/i-score
+    cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 path/to/score
     ninja
 
 ### Run :
  
-    $ ./i-score
+    $ ./score
 
 ## macOS :
 
@@ -133,12 +133,12 @@ There is a build.sh script at the root of the repo.
 So either : 
 
     ./build.sh 
-    build/i-score
+    build/score
 
 Or
 
     ./build.sh release
-    open build/i-score.app
+    open build/score.app
 
 For more complex build options, it is advised to use [Homebrew](http://brew.sh/):
 
@@ -155,9 +155,9 @@ First, install the dependencies with the mechanism of your choice.
 
 Then, on a command shell, run : 
 ```
-mkdir i-score-build
-cd i-score-build
-cmake -T host=x64 -A x64 ../i-score -DISCORE_CONFIGURATION=static -DBOOST_ROOT=path/to/boost -DCMAKE_PREFIX_PATH=path/to/Qt5Config.cmake 
+mkdir score-build
+cd score-build
+cmake -T host=x64 -A x64 ../score -DISCORE_CONFIGURATION=static -DBOOST_ROOT=path/to/boost -DCMAKE_PREFIX_PATH=path/to/Qt5Config.cmake 
 cmake --build . --target package
 ``` 
 
@@ -165,7 +165,7 @@ The relevant folders are :
 * For boost : the path to the folder contained in the archive downloaded, for instance c:\Libraries\boost_1_63_0 ; it should contain `boost`, `libs`, `doc` subfolders. e.g. `-DBOOST_ROOT=c:/Libraries/boost_1_63_0`.
 * For Qt : the path to the `Qt5Config.cmake`, e.g. `-DCMAKE_PREFIX_PATH=c:/Libraries/Qt/5.7/msvc2015/lib/cmake/Qt5`.
 
-This creates an installable package, install it and run i-score from your desktop. Else you have to copy the Qt DLLs and plug-ins to the folder where `i-score.exe` was built.
+This creates an installable package, install it and run score from your desktop. Else you have to copy the Qt DLLs and plug-ins to the folder where `score.exe` was built.
 
 ## Build on Windows with MinGW (deprecated)
 
@@ -173,18 +173,18 @@ Download and extract : https://www.dropbox.com/s/4hc09x926sa6w2k/iscore-windows-
 in c:\projects ; download and extract Boost 1.61 in c:\Libraries 
 
 A batch script (inspired from what Appveyor does) could then look like this, for MinGW : 
-(Please use MinGW at least v 5.3, v4.9 would silently miscompile i-score. MSVC2015 also works from Update 3.).
+(Please use MinGW at least v 5.3, v4.9 would silently miscompile score. MSVC2015 also works from Update 3.).
 
 ```
-set QTDIR=c:\projects\i-score\iscore-windows-sdk\qt-5.7
-set MINGW=c:\projects\i-score\iscore-windows-sdk\mingw32
+set QTDIR=c:\projects\score\iscore-windows-sdk\qt-5.7
+set MINGW=c:\projects\score\iscore-windows-sdk\mingw32
 set BOOST_ROOT=c:\Libraries\boost_1_63_0
-set CMAKE_PATH=c:\projects\i-score\iscore-windows-sdk\cmake
+set CMAKE_PATH=c:\projects\score\iscore-windows-sdk\cmake
 
 mkdir build
 cd build
 set PATH=%CMAKE_PATH%\bin;%QTDIR%\bin;%MINGW%\bin;
-cmake -G"MinGW Makefiles" -DCMAKE_TOOLCHAIN_FILE=CMake/Configurations/travis/appveyor-mingw-static-release.toolchain -DISCORE_CONFIGURATION=appveyor-mingw-static-release -DISCORE_SDK_PATH=c:/projects/i-score/iscore-windows-sdk ../i-score
+cmake -G"MinGW Makefiles" -DCMAKE_TOOLCHAIN_FILE=CMake/Configurations/travis/appveyor-mingw-static-release.toolchain -DISCORE_CONFIGURATION=appveyor-mingw-static-release -DISCORE_SDK_PATH=c:/projects/score/iscore-windows-sdk ../score
 cmake --build . --target all_unity -- -j8
 cpack
 ```
@@ -215,13 +215,13 @@ Configure and build Qt5 :
 Build the player library : 
 
     cd ~/build
-    cmake ~/i-score -DCMAKE_TOOLCHAIN_FILE=~/i-score/API/CMake/android_toolchain.cmake -DCMAKE_PREFIX_PATH=/opt/qt-android/lib/cmake/Qt5  -DISCORE_CONFIGURATION=android-debug -DISCORE_PLAYER=1 -Wno-dev -DOSSIA_PROTOCOL_MIDI=0
+    cmake ~/score -DCMAKE_TOOLCHAIN_FILE=~/score/API/CMake/android_toolchain.cmake -DCMAKE_PREFIX_PATH=/opt/qt-android/lib/cmake/Qt5  -DISCORE_CONFIGURATION=android-debug -DISCORE_PLAYER=1 -Wno-dev -DOSSIA_PROTOCOL_MIDI=0
 
 Put the library in the correct folder : 
 
     mkdir -p /opt/qt-android/qml/Ossia/
-    ln -s ~/i-score/API/OSSIA/ossia-qml/Ossia/*.qml  /opt/qt-android/qml/Ossia/
-    cp ~/i-score/API/OSSIA/ossia-qml/Ossia/qmldir  /opt/qt-android/qml/Ossia/
+    ln -s ~/score/API/OSSIA/ossia-qml/Ossia/*.qml  /opt/qt-android/qml/Ossia/
+    cp ~/score/API/OSSIA/ossia-qml/Ossia/qmldir  /opt/qt-android/qml/Ossia/
     ln -s ~/build/libiscore_player_plugin.so /opt/qt-android/qml/Ossia/
 
 Change the name of the library in the qmldir (iscore_player_plugin instead of ossia) 

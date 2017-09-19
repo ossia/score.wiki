@@ -7,7 +7,7 @@ For "complex" objects that are not in QAbstractItemModel's scope (generally what
 http://www.planetgeek.ch/2009/04/08/passive-view-command-pvc-pattern/
 
 
-We try to build i-score in such a way that the Model and the View of each element are both entirely unaware of any other class than themselves and the elements they respectively contain. They only send signals, and the Presenter's task is to connect the signals to relevant slots.
+We try to build score in such a way that the Model and the View of each element are both entirely unaware of any other class than themselves and the elements they respectively contain. They only send signals, and the Presenter's task is to connect the signals to relevant slots.
 
 More precisely : 
  * When the user realizes a *semantic* action, like creating a new event+constraint, the View sends a signal with the relevant informations (where will the new event be created).
@@ -45,7 +45,7 @@ For simpler cases, see `MoveState` in the automation plug-in, which currently ha
 
 ## Factories
 
-Since we use a plug-in system, most of the objects through i-score are instantiated through factories that are loaded from the plug-ins at the opening of the document.
+Since we use a plug-in system, most of the objects through score are instantiated through factories that are loaded from the plug-ins at the opening of the document.
 
 For instance, the available curve segment implementations are provided through a factory.
 

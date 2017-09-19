@@ -1,6 +1,6 @@
 # Goals
 
-Provide the required features of a temporal scenario, is the base element of i-score.
+Provide the required features of a temporal scenario, is the base element of score.
 
 # Concepts
 ## Process

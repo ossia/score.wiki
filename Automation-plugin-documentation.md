@@ -2,7 +2,7 @@
 
 An automation is the well-known concept from most DAWs and multimedia authoring software : one draws a curve on-screen and maps it to an endpoint (for instance the gain of a guitar amplifier) and values are sent to update the endpoint.
 
-The automation plug-in in i-score is made of two parts : 
+The automation plug-in in score is made of two parts : 
 * The Curve which represents the raw data.
 * The Automation which adds a semantic context and process capabilities.
 
@@ -38,15 +38,15 @@ There are two options while editing a curve :
 
 If we start from this : (the red arrow is the mouse movement).
 
- ![Base](https://raw.githubusercontent.com/OSSIA/i-score/dev/Documentation/Wiki/images/base.png)
+ ![Base](https://raw.githubusercontent.com/OSSIA/score/dev/Documentation/Wiki/images/base.png)
 
 Without suppress on overlap : 
 
- ![No suppression](https://raw.githubusercontent.com/OSSIA/i-score/dev/Documentation/Wiki/images/no_suppr.png)
+ ![No suppression](https://raw.githubusercontent.com/OSSIA/score/dev/Documentation/Wiki/images/no_suppr.png)
 
 With suppress on overlap : 
 
- ![Suppression](https://raw.githubusercontent.com/OSSIA/i-score/dev/Documentation/Wiki/images/suppr.png)
+ ![Suppression](https://raw.githubusercontent.com/OSSIA/score/dev/Documentation/Wiki/images/suppr.png)
 
 #### Command objects
 

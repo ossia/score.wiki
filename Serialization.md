@@ -1,5 +1,5 @@
 
-There is a unified serialization method through the whole of i-score, which uses a variant based on the visitor pattern.
+There is a unified serialization method through the whole of score, which uses a variant based on the visitor pattern.
 
 ## Concepts
 
@@ -23,10 +23,10 @@ Relevant examples :
 
 ## Use
 
-Thanks to the serialization, i-score provide two save file format : binary and JSON. Binaries are of course lighter but JSON is very usefull in a ''debugging'' purpose.
+Thanks to the serialization, score provide two save file format : binary and JSON. Binaries are of course lighter but JSON is very usefull in a ''debugging'' purpose.
 
 The user can also export in JSON a selection he made in the score.
 
 Serialization are used with the commands : 
 * to be send on the network if collaborating mode
-* to be saved in a backupfile and reloaded if i-score crashes
+* to be saved in a backupfile and reloaded if score crashes
