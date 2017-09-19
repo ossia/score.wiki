@@ -39,4 +39,4 @@ The build configuration can be set as a CMake option: `-DISCORE_CONFIGURATION=st
 * score UML models : https://github.com/OSSIA/score/tree/master/Documentation/Models
 * Addon tutorial : https://github.com/OSSIA/iscore-addon-tutorial
 * Addon tutorial documentation : https://github.com/OSSIA/iscore-addon-tutorial/tree/master/ReadMe
-* i-score user tutorials : http://i-score.org/category/tutorials/
+* i-score user tutorials : http://ossia.io/category/tutorials/
