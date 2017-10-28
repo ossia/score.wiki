@@ -72,7 +72,7 @@ What does **not** work :
     ../cmake-3.9.1-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../score
     ninja
 
-### Ubuntu 16.10
+### Ubuntu 16.10 and later 
 
 #### Dependencies 
 
@@ -87,6 +87,19 @@ What does **not** work :
     cd build_folder
     cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ path/to/score
     ninja
+
+### Debian Stretch
+
+#### Dependencies 
+
+    apt install git cmake libboost-dev qtbase5-dev qtdeclarative5-dev build-essential g++ libqt5svg5-dev libqt5websockets5-dev libqt5serialport5-dev qt5-default qtquickcontrols2-5-dev libasound-dev libportmidi0 mesa-common-dev bzip2 libavahi-compat-libdnssd-dev
+
+#### Build
+
+    mkdir -p build_folder
+    cd build_folder
+    cmake ../score
+
 
 ### Run :
  
