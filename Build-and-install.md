@@ -88,6 +88,23 @@ What does **not** work :
     cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ path/to/score
     ninja
 
+### Dataflow branch on ubuntu 17.10
+
+```
+apt -y update
+apt -y full-upgrade
+apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 portaudio19-dev libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev  libavcodec-dev libavformat-dev libavfilter-dev libavdevice-dev  libqt5serialport5-dev  liblilv-dev lilv-utils qtquickcontrols2-5-dev lld-5.0
+ln -s /usr/bin/lld-5.0 /usr/bin/ld.lld
+wget http://downloads.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.bz2
+tar xaf boost_1_66_0.tar.bz2
+git clone --recursive -j16 https://github.com/OSSIA/score -b feature/dataflow
+
+mkdir -p build_folder
+cd build_folder
+cmake -GNinja -DSCORE_CONFIGURATION=static-release -DCMAKE_C_FLAGS="-O3 -march=native"  -DCMAKE_CXX_FLAGS="-O3 -march=native"  -DBOOST_ROOT=$(pwd)/../boost_1_66_0/ ../score -Wno-dev
+ninja
+```
+
 ### Debian Stretch
 
 #### Dependencies 
