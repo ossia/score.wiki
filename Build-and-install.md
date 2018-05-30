@@ -275,5 +275,6 @@ To run with QtCreator, add the following library in the android build :
 
     git clone https://github.com/AstroVPK/LLVM
     # clone the stuff but don't run the cmake / make command at the end
-    cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=0 -DCMAKE_OSX_DEPLOYMENT_TARGET=10.9 -G Ninja -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_INCLUDE_EXAMPLES=0 -DLLVM_INCLUDE_TESTS=0 -DLLVM_ENABLE_CXX1Y=1 -DCMAKE_INSTALL_PREFIX=/opt/llvm-release ../llvm -DCMAKE_C_FLAGS="-mmacosx-version-min=10.9" -DCMAKE_CXX_FLAGS="-mmacosx-version-min=10.9"
+    # also remove lld / lldb
+    cmake -DCMAKE_BUILD_TYPE=Release -DLLVM_INCLUDE_TOOLS=1 -DLLVM_BUILD_TOOLS=1 -DBUILD_SHARED_LIBS=0 -DCMAKE_OSX_DEPLOYMENT_TARGET=10.9 -G Ninja -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_INCLUDE_EXAMPLES=0 -DLLVM_INCLUDE_TESTS=0 -DLLVM_ENABLE_CXX1Y=1 -DCMAKE_INSTALL_PREFIX=/opt/llvm-release ../llvm -DCMAKE_C_FLAGS="-mmacosx-version-min=10.9" -DCMAKE_CXX_FLAGS="-mmacosx-version-min=10.9"
     ninja && ninja install
