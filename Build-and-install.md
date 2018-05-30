@@ -268,4 +268,12 @@ To run with QtCreator, add the following library in the android build :
 
 ## Building FFmpeg on macOS: 
 
-    ./configure  --cc=clang --arch=x86_64 --cpu=x86_64 --extra-cflags="-arch x86_64" --extra-ldflags="-arch x86_64" --disable-doc --disable-ffmpeg --disable-ffplay --disable-ffserver --disable-debug --prefix=/opt/ffmpeg --extra-cflags="-mmacosx-version-min=10.9" --pkg-config-flags="--static" --enable-gpl --enable-version3 --disable-x86asm --disable-openssl --disable-protocols --disable-securetransport --disable-videotoolbox --disable-network --disable-iconv
+    ./configure --arch=x86_64 --cpu=x86_64 --disable-doc --disable-ffmpeg --disable-ffplay --disable-debug --prefix=/usr/local --pkg-config-flags="--static" --enable-gpl --enable-version3  --disable-openssl --disable-securetransport --disable-videotoolbox --disable-network --disable-iconv --enable-protocols  --disable-lzma --extra-cflags="-mmacosx-version-min=10.11"
+
+
+## Building LLVM on macOS: 
+
+    git clone https://github.com/AstroVPK/LLVM
+    # clone the stuff but don't run the cmake / make command at the end
+    cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=0 -DCMAKE_OSX_DEPLOYMENT_TARGET=10.11 -G Ninja -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_INCLUDE_EXAMPLES=0 -DLLVM_INCLUDE_TESTS=0 -DLLVM_ENABLE_CXX1Y=1 -DCMAKE_INSTALL_PREFIX=/opt/llvm-release ../llvm
+    ninja && ninja install
