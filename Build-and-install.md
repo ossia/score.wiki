@@ -26,7 +26,7 @@ What does **not** work :
 
 ## Debian-like systems
 
-### Ubuntu 18.04 and later 
+### Ubuntu 18.04 and later, Debian testing 
 
 #### Dependencies 
 
@@ -59,28 +59,15 @@ In addition of the Ubuntu 18.04 packages, install the following:
     ../cmake-3.11.1-Linux-x86_64/bin/cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-7 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../score
     ninja
 
-### Debian Testing
-
-#### Dependencies 
-
-    apt install git cmake libboost-dev qtbase5-dev qtdeclarative5-dev build-essential g++ libqt5svg5-dev libqt5websockets5-dev libqt5serialport5-dev qt5-default qtquickcontrols2-5-dev libasound-dev libportmidi0 mesa-common-dev bzip2 libavahi-compat-libdnssd-dev
-
-#### Build
-
-    mkdir -p build_folder
-    cd build_folder
-    cmake ../score
-
-
-### Run :
- 
-    $ ./score
-
 NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where Cmake should look for Qt with, for example :
 
     cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.9.1/gcc_64/lib/cmake  ../score/
 
 You need to point to the `cmake` directory under the right Qt version.
+
+### Run
+
+    ./score
 
 ### Raspberry Pi
 
