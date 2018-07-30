@@ -100,23 +100,20 @@ Then :
 
 ## macOS :
 
-There is a build.sh script at the root of the repo. 
+There is a build.sh script at the root of the repo, it requires [Homebrew](http://brew.sh/)
+
 So either : 
 
     ./build.sh 
-    build/score
+    open build/score.app
 
 Or
 
     ./build.sh release
-    open build/score.app
+    open build-release/score.app
 
-For more complex build options, it is advised to use [Homebrew](http://brew.sh/):
 
-1. Install XCode from the App Store
-2. Install Homebrew (or if it is already installed, do `brew update && brew upgrade`
-3. Install required packages : `brew install boost cmake qt5`. This may take a while (ten to fifteen minutes).
-4. Run the same steps than Step 2 for Ubuntu.
+
 
 ## Build on Windows with MSVC
 
