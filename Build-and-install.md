@@ -21,8 +21,8 @@ Your compiler need to be recent; supported compilers are:
 
 
 What does **not** work : 
-- GCC < 6.
-- MSVC < 2015 Update 3. 
+- GCC <= 6.
+- Older MSVC versions 
 
 ## Debian-like systems
 
