@@ -36,8 +36,8 @@ What does **not** work :
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/ path/to/score
-    ninja
+    cmake path/to/score -DSCORE_CONFIGURATION=static-release
+    make all_unity
 
 ### Ubuntu (old versions, before 18.04)
 
