@@ -30,14 +30,16 @@ What does **not** work :
 
 #### Dependencies 
 
-    sudo apt -y install git cmake wget ninja-build libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev liblilv-dev libsuil-dev lilv-utils qtquickcontrols2-5-dev libqt5serialport5-dev libavcodec-dev libavformat-dev libavfilter-dev libavdevice-dev  libqt5serialport5-dev libz-dev portaudio19-dev
+    sudo apt -y install git cmake wget libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev liblilv-dev libsuil-dev lilv-utils qtquickcontrols2-5-dev libqt5serialport5-dev libavcodec-dev libavformat-dev libavfilter-dev libavdevice-dev  libqt5serialport5-dev libz-dev portaudio19-dev
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake path/to/score -DSCORE_CONFIGURATION=static-release
-    make all_unity
+    cmake path/to/score \
+      -DSCORE_CONFIGURATION=static-release \
+      -DPORTAUDIO_ONLY_DYNAMIC=1
+    make all_unity # you can add -j$(nproc) to make it faster
 
 ### Ubuntu (old versions, before 18.04)
 
@@ -56,8 +58,13 @@ In addition of the Ubuntu 18.04 packages, install the following:
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.13.4-Linux-x86_64/bin/cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-8 -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../score
-    ninja
+    ../cmake-3.13.4-Linux-x86_64/bin/cmake \
+      -DCMAKE_C_COMPILER=/usr/bin/gcc-8 \
+      -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 \
+      -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 \
+      -DPORTAUDIO_ONLY_DYNAMIC=1 \
+      ../score
+    make all_unity # you can add -j$(nproc) to make it faster
 
 NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where CMake should look for Qt with, for example :
 
