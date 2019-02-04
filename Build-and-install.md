@@ -6,7 +6,7 @@ This page describes how to build score on various operating systems.
 To build, you will need the following dependencies : 
  * [Qt 5](http://www.qt.io/) (>= 5.9)
  * [CMake](https://cmake.org/) (>= 3.9)
- * [Boost](http://www.boost.org/) (>= 1.65)
+ * [Boost](http://www.boost.org/) (automatically downloaded)
  * (optional) FFMPEG (http://www.ffmpeg.org) (>= 3.3)
  * A **recursive** clone of the score repository : `git clone --recursive https://github.com/OSSIA/score`. 
 
