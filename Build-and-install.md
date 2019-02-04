@@ -46,22 +46,22 @@ In addition of the Ubuntu 18.04 packages, install the following:
 #### Dependencies 
 
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
-    sudo add-apt-repository ppa:beineri/opt-qt591-trusty -y # <-- replace trusty with your distro
+    sudo add-apt-repository ppa:beineri/opt-qt597-trusty -y # <-- replace trusty with your distro
     sudo apt update
-    sudo apt -y install g++-7 qt-latest
-    wget https://cmake.org/files/v3.11/cmake-3.11.1-Linux-x86_64.tar.gz
-    tar xaf cmake-3.11.1-Linux-x86_64.tar.gz
+    sudo apt -y install g++-8 qt-latest
+    wget https://cmake.org/files/v3.13/cmake-3.13.3-Linux-x86_64.tar.gz
+    tar xaf cmake-3.13.4-Linux-x86_64.tar.gz
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    ../cmake-3.11.1-Linux-x86_64/bin/cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-7 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../score
+    ../cmake-3.13.4-Linux-x86_64/bin/cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-8 -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 ../score
     ninja
 
-NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where Cmake should look for Qt with, for example :
+NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where CMake should look for Qt with, for example :
 
-    cmake -GNinja -DBOOST_ROOT=$(pwd)/../boost_1_65_0/  -DCMAKE_PREFIX_PATH=~/Qt/5.9.1/gcc_64/lib/cmake  ../score/
+    cmake -GNinja -DCMAKE_PREFIX_PATH=~/Qt/5.9.7/gcc_64 ../score/
 
 You need to point to the `cmake` directory under the right Qt version.
 
@@ -91,7 +91,7 @@ Then :
 
     mkdir -p build_folder
     cd build_folder
-    cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-6 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 path/to/score
+    cmake -GNinja -DCMAKE_C_COMPILER=/usr/bin/gcc-7 -DCMAKE_CXX_COMPILER=/usr/bin/g++-7 path/to/score
     ninja
 
 ### Run :
@@ -117,7 +117,7 @@ Or
 
 ## Build on Windows with MSVC
 
-This requires at least Visual Studio 2015 Update 3, freely available from Microsoft's website.
+This requires at least Visual Studio 2017 15.9.6, freely available from Microsoft's website.
 
 First, install the dependencies with the mechanism of your choice.
 
@@ -125,7 +125,7 @@ Then, on a command shell, run :
 ```
 mkdir score-build
 cd score-build
-cmake -T host=x64 -A x64 ../score -DISCORE_CONFIGURATION=static -DBOOST_ROOT=path/to/boost -DCMAKE_PREFIX_PATH=path/to/Qt5Config.cmake 
+cmake -T host=x64 -A x64 ../score -DSCORE_CONFIGURATION=static-release -DCMAKE_PREFIX_PATH=path/to/Qt5Config.cmake 
 cmake --build . --target package
 ``` 
 
@@ -152,7 +152,7 @@ set CMAKE_PATH=c:\projects\score\iscore-windows-sdk\cmake
 mkdir build
 cd build
 set PATH=%CMAKE_PATH%\bin;%QTDIR%\bin;%MINGW%\bin;
-cmake -G"MinGW Makefiles" -DCMAKE_TOOLCHAIN_FILE=CMake/Configurations/travis/appveyor-mingw-static-release.toolchain -DISCORE_CONFIGURATION=appveyor-mingw-static-release -DISCORE_SDK_PATH=c:/projects/score/iscore-windows-sdk ../score
+cmake -G"MinGW Makefiles" -DCMAKE_TOOLCHAIN_FILE=CMake/Configurations/travis/appveyor-mingw-static-release.toolchain -DSCORE_CONFIGURATION=appveyor-mingw-static-release -DISCORE_SDK_PATH=c:/projects/score/iscore-windows-sdk ../score
 cmake --build . --target all_unity -- -j8
 cpack
 ```
