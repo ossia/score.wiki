@@ -142,18 +142,16 @@ The relevant folders are :
 
 This creates an installable package, install it and run score from your desktop. Else you have to copy the Qt DLLs and plug-ins to the folder where `score.exe` was built.
 
-## Build on Windows with MinGW (deprecated)
+## Build on Windows with MinGW
 
 Download and extract : https://www.dropbox.com/s/4hc09x926sa6w2k/iscore-windows-sdk.7z
-in c:\projects ; download and extract Boost 1.61 in c:\Libraries 
+in c:\projects
 
 A batch script (inspired from what Appveyor does) could then look like this, for MinGW : 
-(Please use MinGW at least v 5.3, v4.9 would silently miscompile score. MSVC2015 also works from Update 3.).
 
 ```
-set QTDIR=c:\projects\score\iscore-windows-sdk\qt-5.7
-set MINGW=c:\projects\score\iscore-windows-sdk\mingw32
-set BOOST_ROOT=c:\Libraries\boost_1_63_0
+set QTDIR=c:\projects\score\iscore-windows-sdk\qt-5.9
+set MINGW=c:\projects\score\iscore-windows-sdk\mingw64
 set CMAKE_PATH=c:\projects\score\iscore-windows-sdk\cmake
 
 mkdir build
