@@ -1,8 +1,11 @@
 # General information
 
 Score has many build options, modules, etc... but there is one canonical way to build a release tailored for Unix distros. 
-**Please** use the package versions provided with score / libossia and not the distros one, else we get bug reports because the version of boost / tbb / portaudio / ... of $DISTRO has known problems. 
+
+**Please** use the package versions provided with score / libossia and not the distros one, else we get bug reports because the version of boost / tbb / portaudio / ... of $DISTRO has known problems.
+ 
 If you don't want to, then it's better to let the users use the AppImage because those are known to be working.
+
 If your distro has a PortAudio package, please ensure that its PortAudio version is not linking against JACK, because else it can cause hangs (e.g. in Debian, Ubuntu). If it does, then please ensure that score does not link against PortAudio.
 
 # Building a release
