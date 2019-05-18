@@ -20,14 +20,16 @@ An example of package is the one provided in the ArchLinux AUR : https://aur.arc
 
 The procedure is straightforward: 
 
-    # Configure step
-    cmake -Wno-dev -DSCORE_CONFIGURATION=static-release -DDEPLOYMENT_BUILD=1 -DCMAKE_SKIP_RPATH=ON -DCMAKE_INSTALL_PREFIX="/usr" "srcdir"
+```bash
+# Configure step
+cmake -Wno-dev -DSCORE_CONFIGURATION=static-release -DDEPLOYMENT_BUILD=1 -DCMAKE_SKIP_RPATH=ON -DCMAKE_INSTALL_PREFIX="/usr" "srcdir"
 
-    # Build step
-    # Just running make is possible but will be much slower.
-    cmake --build . --target all_unity # adding -- -j4 at least will greatly increase build speed
+# Build step
+# Just running make is possible but will be much slower.
+cmake --build . --target all_unity # adding -- -j4 at least will greatly increase build speed
     
-    # Install step
-    # do **not** just run make install, else score will install a lot of unneeded headers (boost, etc). 
-    cmake -DCMAKE_INSTALL_DO_STRIP=1 -DCOMPONENT=OssiaScore -P cmake_install.cmake
+# Install step
+# do **not** just run make install, else score will install a lot of unneeded headers (boost, etc). 
+cmake -DCMAKE_INSTALL_DO_STRIP=1 -DCOMPONENT=OssiaScore -P cmake_install.cmake
+```
 
