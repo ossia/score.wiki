@@ -8,6 +8,14 @@ If you don't want to, then it's better to let the users use the AppImage because
 
 If your distro has a PortAudio package, please ensure that its PortAudio version is not linking against JACK, because else it can cause hangs (e.g. in Debian, Ubuntu). If it does, then please ensure that score does not link against PortAudio.
 
+An example of package is the one provided in the ArchLinux AUR : https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=ossia-score
+
+# Dependencies
+
+* CMake (>= 3.9)
+* Qt (>= 5.12)
+* Boost (whatever is the latest version, at least 1.68)
+
 # Building a release
 
 The procedure is straightforward: 
