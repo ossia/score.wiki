@@ -15,6 +15,7 @@ An example of package is the one provided in the ArchLinux AUR : https://aur.arc
 * CMake (>= 3.9)
 * Qt (>= 5.12)
 * Boost (whatever is the latest version, at least 1.68)
+* FFMPEG (libavcodec, etc., at least FFMPEG 3)
 
 # Building a release
 
