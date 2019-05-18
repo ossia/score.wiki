@@ -2,6 +2,9 @@
 
 This page describes how to build score on various operating systems.
 
+**Dear packagers: here are specific build instructions to make packages for Linux/BSD/... : [[Packaging score for Linux]]**.
+
+
 ## Dependencies
 To build, you will need the following dependencies : 
  * [Qt 5](http://www.qt.io/) (>= 5.9)
