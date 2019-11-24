@@ -17,14 +17,14 @@ To build, you will need the following dependencies :
 they do not have the submodules and compiling with them won't work.
 
 Your compiler need to be recent; supported compilers are:  
-* gcc >= 7.3
-* clang >= 6.0
-* Xcode >= 9.4
-* Visual Studio 2017 15.7.6
+* gcc >= 8
+* clang >= 8
+* Xcode >= 11
+* Visual Studio 2019 
 
 
 What does **not** work : 
-- GCC <= 6.
+- GCC <= 7.
 - Older MSVC versions 
 
 ## Debian-like systems
