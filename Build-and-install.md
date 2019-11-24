@@ -29,51 +29,56 @@ What does **not** work :
 
 ## Debian-like systems
 
-### Ubuntu 18.04 and later, Debian testing 
+### Ubuntu, Debian 
 
 #### Dependencies 
 
-    sudo apt -y install git cmake wget libqt5websockets5-dev qtbase5-dev qtdeclarative5-dev qt5-default qtbase5-dev-tools qttools5-dev libqt5svg5-dev build-essential g++ libportmidi0 libasound-dev mesa-common-dev libavahi-compat-libdnssd-dev liblilv-dev libsuil-dev lilv-utils qtquickcontrols2-5-dev libqt5serialport5-dev libavcodec-dev libavformat-dev libavfilter-dev libavdevice-dev  libqt5serialport5-dev libz-dev portaudio19-dev
+```bash
+sudo apt-get update -qq
+sudo apt-get install wget software-properties-common
+
+wget -nv https://github.com/Kitware/CMake/releases/download/v3.16.0-rc4/cmake-3.16.0-rc4-Linux-x86_64.tar.gz -O cmake-linux.tgz 
+tar xaf cmake-linux.tgz
+rm cmake-linux.tgz
+mv cmake* /opt/
+
+echo 'deb http://apt.llvm.org/bionic/ llvm-toolchain-bionic-9 main' | sudo tee /etc/apt/sources.list.d/llvm.list
+sudo apt-key adv --recv-keys --keyserver keyserver.ubuntu.com 1397BC53640DB551
+sudo apt-key adv --recv-keys --keyserver keyserver.ubuntu.com 15CF4D18AF4F7421
+
+sudo add-apt-repository --yes ppa:ubuntu-toolchain-r/test
+sudo add-apt-repository --yes ppa:beineri/opt-qt-5.13.2-bionic
+
+sudo apt-get update -qq
+sudo apt-get install -qq --force-yes \
+    g++-9 binutils libasound-dev ninja-build \
+    gcovr lcov \
+    qt513-meta-minimal qt513svg qt513quickcontrols2 qt513websockets qt513serialport \
+    qt513base qt513declarative \
+    libgl1-mesa-dev \
+    libavcodec-dev libavutil-dev libavfilter-dev libavformat-dev libswresample-dev \
+    portaudio19-dev clang-9 lld-9 \
+    libbluetooth-dev \
+    libsdl2-dev libsdl2-2.0-0 libglu1-mesa-dev libglu1-mesa \
+    libgles2-mesa-dev \
+    libavahi-compat-libdnssd-dev
+```
 
 #### Build 
 
     mkdir -p build_folder
     cd build_folder
-    cmake path/to/score \
+    /opt/cmake-3.16.0-rc4-Linux-x86_64/bin/cmake path/to/score \
+      -DCMAKE_C_COMPILER=/usr/bin/gcc-9 \
+      -DCMAKE_CXX_COMPILER=/usr/bin/g++-9 \
+      -DCMAKE_PREFIX_PATH=/opt/qt513 \
       -DSCORE_CONFIGURATION=static-release \
       -DPORTAUDIO_ONLY_DYNAMIC=1
     make all_unity # you can add -j$(nproc) to make it faster
 
-### Ubuntu (old versions, before 18.04)
-
-In addition of the Ubuntu 18.04 packages, install the following: 
-
-#### Dependencies 
-
-    sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y 
-    sudo add-apt-repository ppa:beineri/opt-qt597-trusty -y # <-- replace trusty with your distro
-    sudo apt update
-    sudo apt -y install g++-8 qt-latest
-    wget https://cmake.org/files/v3.13/cmake-3.13.3-Linux-x86_64.tar.gz
-    tar xaf cmake-3.13.4-Linux-x86_64.tar.gz
-
-#### Build 
-
-    mkdir -p build_folder
-    cd build_folder
-    ../cmake-3.13.4-Linux-x86_64/bin/cmake \
-      -DCMAKE_C_COMPILER=/usr/bin/gcc-8 \
-      -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 \
-      -DCMAKE_PREFIX_PATH=/opt/qt59/lib/cmake/Qt5 \
-      -DPORTAUDIO_ONLY_DYNAMIC=1 \
-      ../score
-    make all_unity # you can add -j$(nproc) to make it faster
-
 NOTE : if you have installed Qt with Qt installer instead of your distro package manager, then you may need to specify where CMake should look for Qt with, for example :
 
-    cmake -GNinja -DCMAKE_PREFIX_PATH=~/Qt/5.9.7/gcc_64 ../score/
-
-You need to point to the `cmake` directory under the right Qt version.
+    cmake -GNinja -DCMAKE_PREFIX_PATH=~/Qt/5.13.2/gcc_64 ../score/
 
 ### Run
 
