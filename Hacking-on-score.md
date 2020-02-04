@@ -34,12 +34,25 @@ However, to get a complete build with support for more features, more is needed 
 They can be downloaded either from here for a pre-built set of packages : https://github.com/OSSIA/sdk/releases
 
 Or you can install,them for your package manager. For instance : 
+
 | OS             | Command to get packages                                                                                                                                                                                        |
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | macOS          | brew install cmake ninja boost qt ffmpeg portaudio                                                                                                                                                             |
-| ArchLinux      | pacman -S boost qt5-base qt5-imageformats qt5-svg qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools ffmpeg portaudio jack clang lld faust lilv suil sdl2                              |
+| ArchLinux      | pacman -S boost qt5-base qt5-imageformats qt5-svg qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools ffmpeg portaudio jack clang lld faust lilv suil sdl2 ninja                              |
 | Ubuntu 19.10   | apt install qtbase5-dev qtdeclarative5-dev libqt5serialport5-dev libqt5websockets5-dev clang lld build-essentials libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev |
 | Windows (MSVC) | thoughts and prayers                                                                                                                                                                                           |
 | Windows (MSYS) | like ArchLinux but with mingw-w64-x86-64 prefixed everywhere                                                                                                                                                   |
 
-Will do the right thing
+Will do the right thing.
+
+# 1. Building
+
+Pass the following options to CMake to ensure maximal build speed : 
+
+    -GNinja 
+    -DSCORE_CONFIGURATION=debug 
+    -DCMAKE_C_COMPILER=/path/to/clang 
+    -DCMAKE_CXX_COMPILER=/path/to/clang++ 
+    -DOSSIA_USE_FAST_LINKER=1
+
+If you are using PortAudio from your package manager, also add `-DPORTAUDIO_ONLY_DYNAMIC=1` as linking with the static portaudio library can cause issues especially if JACK is installed too.
