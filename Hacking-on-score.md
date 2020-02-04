@@ -34,7 +34,6 @@ However, to get a complete build with support for more features, more is needed 
 They can be downloaded either from here for a pre-built set of packages : https://github.com/OSSIA/sdk/releases
 
 Or you can install,them for your package manager. For instance : 
-
 | OS             | Command to get packages                                                                                                                                                                                        |
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | macOS          | brew install cmake ninja boost qt ffmpeg portaudio                                                                                                                                                             |
