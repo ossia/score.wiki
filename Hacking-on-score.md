@@ -37,8 +37,8 @@ Or you can install,them for your package manager. For instance :
 
 | OS             | Command to get packages |
 -------------------------------------------------
-| macOS          | brew install cmake ninja boost qt ffmpeg portaudio |
-| ArchLinux      | pacman -S boost qt5-base qt5-imageformats qt5-svg qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools ffmpeg portaudio jack clang lld faust lilv suil sdl2 |
+| macOS          | brew install cmake ninja boost qt ffmpeg portaudio                                                                        d                                                                                                                             |
+| ArchLinux      | pacman -S boost qt5-base qt5-imageformats qt5-svg qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools ffmpeg portaudio jack clang lld faust lilv suil sdl2                                                                                                                                                                         |
 | Ubuntu 19.10   | apt install qtbase5-dev qtdeclarative5-dev libqt5serialport5-dev libqt5websockets5-dev clang lld build-essentials libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev |
 | Windows (MSVC) | thoughts and prayers |
 | Windows (MSYS) | like ArchLinux but with mingw-w64-x86-64 prefixed everywhere |
