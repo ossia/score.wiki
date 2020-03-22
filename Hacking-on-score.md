@@ -48,9 +48,20 @@ Or you can install,them for your package manager. For instance :
 
 Will do the right thing.
 
+# 0.1 Useful documentation
+
+- (Using) CMake : https://cliutils.gitlab.io/modern-cmake/chapters/intro/running.html
+- (Writing) CMake : https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html
+- Qt : https://doc.qt.io/qt-5/gettingstarted.html
+- Qt Creator : https://doc.qt.io/qtcreator/index.html 
+
 # 1.a Building on the command line
 
-Pass the following options to CMake to ensure maximal build speed : 
+First get a recursive clone of the repository : 
+
+    $ git clone --recursive -j16 https://github.com/OSSIA/score
+
+Pass the following options to `cmake` to ensure maximal build speed : 
 
     -GNinja 
     -DSCORE_CONFIGURATION=debug 
@@ -70,7 +81,13 @@ For instance, for generating the build files on Ubuntu, Debian or Linux Mint, th
       -DPORTAUDIO_ONLY_DYNAMIC=1            \
       -DOSSIA_USE_FAST_LINKER=1      
 
-*Note : * Run that in a separate build folder, especially not in the source directory of score ! 
+*Note : * Run the cmake command in a separate build folder, especially not in the source directory of score ! 
+
+If you are not using your distribution's Qt version because it's too old, pass the path to a recent version with, for instance,  
+
+    -DCMAKE_PREFIX_PATH=/home/yourname/Qt/5.14.1/gcc_64
+
+The path must contain a `lib` folder in which CMake is going to look for Qt.
 
 Once CMake has ran successfully, do : 
 
