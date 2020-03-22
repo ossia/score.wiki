@@ -40,7 +40,7 @@ Or you can install,them for your package manager. For instance :
 * ArchLinux
   * `pacman -S boost qt5-base qt5-imageformats qt5-svg qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools ffmpeg portaudio jack clang lld faust lilv suil sdl2 ninja`
 * Ubuntu 19.10
-  * `apt install clang qtbase5-dev qtdeclarative5-dev libqt5serialport5-dev libqt5websockets5-dev clang lld build-essentials libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev`
+  * `apt install qtbase5-dev qtdeclarative5-dev libqt5serialport5-dev libqt5websockets5-dev clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev liblilv-dev libsuil-dev cmake ninja-build portaudio19-dev llvm-dev`
 * Windows (MSVC)
   * `Thoughts and prayers`
 * Windows (MSYS)
