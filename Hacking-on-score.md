@@ -98,6 +98,23 @@ To be safe, you should have at least 15 gigabytes free on your hard drive before
 
 # 2. Quick scripts to get started
 
+## Arch Linux
+```
+pacman -S qt5 git cmake ninja clang lld boost qt5-base qt5-imageformats qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative ffmpeg portaudio jack qt5-tools suil lilv sdl2
+
+# Clone the code
+git clone --recursive -j16 https://github.com/OSSIA/score
+cd score
+
+# Build
+mkdir build
+cd build
+CC=clang CXX=clang++ cmake .. -DSCORE_CONFIGURATION=debug -GNinja
+ninja
+
+# Run
+./ossia-score
+```
 ## Ubuntu 18.04, 18.10, 19.04, 19.10
 
 ```
@@ -115,8 +132,11 @@ cd score
 # Build
 mkdir build
 cd build
-CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -GNinja
+CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
 ninja 
+
+# Run
+./run.sh
 ```
 
 ## Debian stable
@@ -136,6 +156,32 @@ cd score
 # Build
 mkdir build
 cd build
-CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -GNinja
+CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
 ninja 
+
+# Run
+./run.sh
+```
+
+## Fedora
+```
+# RPMFusion repos are required
+dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
+dnf install cmake clang lld ffmpeg-devel llvm-devel  portaudio-devel lilv-devel suil-devel ninja-build git
+
+# Clone the code
+git clone --recursive -j16 https://github.com/OSSIA/score
+cd score
+
+# Build
+mkdir build
+cd build
+CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
+ninja 
+
+
+# Run
+./run.sh
 ```
