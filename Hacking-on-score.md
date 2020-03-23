@@ -38,7 +38,7 @@ Or you can install,them for your package manager. For instance :
 * macOS
   * `brew install cmake ninja boost qt ffmpeg portaudio`
 * ArchLinux
-  * `pacman -S boost qt5-base qt5-imageformats qt5-svg qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools ffmpeg portaudio jack clang lld faust lilv suil sdl2 ninja`
+  * `pacman -S boost qt5-base qt5-imageformats qt5-svg qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools ffmpeg portaudio jack clang lld faust lv2 lilv suil sdl2 ninja`
 * Ubuntu 19.10
   * `apt install qtbase5-dev qtdeclarative5-dev libqt5serialport5-dev libqt5websockets5-dev clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev liblilv-dev libsuil-dev cmake ninja-build portaudio19-dev llvm-dev`
 * Windows (MSVC)
@@ -98,7 +98,7 @@ To be safe, you should have at least 15 gigabytes free on your hard drive before
 
 ## Arch Linux
 ```
-pacman -S git cmake ninja clang lld boost qt5-base qt5-imageformats qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative ffmpeg portaudio jack qt5-tools suil lilv sdl2
+pacman -S git cmake ninja clang lld boost qt5-base qt5-imageformats qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative qt5-tools  ffmpeg portaudio jack lv2 suil lilv sdl2
 
 # Clone the code
 git clone --recursive -j16 https://github.com/OSSIA/score
