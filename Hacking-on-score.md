@@ -165,7 +165,7 @@ cd score
 # Build
 mkdir build
 cd build
-CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
+CC=clang CXX=clang++ cmake .. -DSCORE_CONFIGURATION=debug -GNinja
 ninja 
 
 
