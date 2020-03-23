@@ -34,7 +34,7 @@ However, to get a complete build with support for more features, more is needed 
 They can be downloaded either from here for a pre-built set of packages : https://github.com/OSSIA/sdk/releases
 
 Or you can install,them for your package manager. 
-See [Section 2 for that](https://github.com/OSSIA/score/wiki/Hacking-on-score#2-quick-scripts-to-get-started)
+See [Section 2 for that](https://github.com/OSSIA/score/wiki/Hacking-on-score#2-quick-scripts-to-get-started).
 
 # 0.1 Useful documentation
 
