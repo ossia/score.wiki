@@ -77,8 +77,7 @@ For instance, for generating the build files on Ubuntu, Debian or Linux Mint, th
       -GNinja                               \
       -DSCORE_CONFIGURATION=debug           \
       -DCMAKE_C_COMPILER=/usr/bin/clang     \
-      -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \ 
-      -DPORTAUDIO_ONLY_DYNAMIC=1            \
+      -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
       -DOSSIA_USE_FAST_LINKER=1      
 
 *Note : * Run the cmake command in a separate build folder, especially not in the source directory of score ! 
@@ -93,7 +92,7 @@ Once CMake has ran successfully, do :
 
     cmake --build .
 
-To be safe, you should have at least 10 gigabytes free on your hard drive before starting a build.
+To be safe, you should have at least 15 gigabytes free on your hard drive before starting a build.
 
 # 1.b Building with Qt Creator
 
