@@ -16,7 +16,7 @@ At the time of this writing, this means for the minimal dependencies :
 | Compiler | clang 9 or gcc 9 or msvc 2019 |
 | Qt       | 5.14                          |
 | Boost    | 1.72                          |
-| CMake    | 3.16                          |
+| CMake    | 3.17                          |
 
 However, to get a complete build with support for more features, more is needed : 
 
@@ -169,7 +169,7 @@ ninja
 dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
 dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
-dnf install cmake clang lld ffmpeg-devel llvm-devel  portaudio-devel lilv-devel suil-devel ninja-build git
+dnf install cmake clang lld ffmpeg-devel llvm-devel portaudio-devel lilv-devel suil-devel ninja-build git qt5-qtbase-devel qt5-qtsvg-devel qt5-qttools-devel qt5-qtserialport-devel qt5-qtwebsockets-devel qt5-qtdeclarative-devel qt5-qtquickcontrols2-devel
 
 # Clone the code
 git clone --recursive -j16 https://github.com/OSSIA/score
