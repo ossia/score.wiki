@@ -69,8 +69,6 @@ Pass the following options to `cmake` to ensure maximal build speed :
     -DCMAKE_CXX_COMPILER=/path/to/clang++ 
     -DOSSIA_USE_FAST_LINKER=1
 
-If you are using PortAudio from your package manager, also add `-DPORTAUDIO_ONLY_DYNAMIC=1` as linking with the static portaudio library can cause issues especially if JACK is installed too.
-
 For instance, for generating the build files on Ubuntu, Debian or Linux Mint, that gives : 
 
     cmake /path/to/score                    \
