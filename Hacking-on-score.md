@@ -100,7 +100,7 @@ To be safe, you should have at least 15 gigabytes free on your hard drive before
 
 ## Arch Linux
 ```
-pacman -S qt5 git cmake ninja clang lld boost qt5-base qt5-imageformats qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative ffmpeg portaudio jack qt5-tools suil lilv sdl2
+pacman -S git cmake ninja clang lld boost qt5-base qt5-imageformats qt5-websockets qt5-quickcontrols2 qt5-serialport qt5-declarative ffmpeg portaudio jack qt5-tools suil lilv sdl2
 
 # Clone the code
 git clone --recursive -j16 https://github.com/OSSIA/score
