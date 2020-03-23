@@ -165,6 +165,7 @@ ninja
 
 ## Fedora
 ```
+# Install dependencies
 # RPMFusion repos are required
 dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
 dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
@@ -184,4 +185,26 @@ ninja
 
 # Run
 ./run.sh
+```
+
+## macOS
+
+First install XCode and [Homebrew](https://brew.sh).
+Then : 
+```
+# Install dependencies
+brew install git qt5 ninja cmake ffmpeg portaudio boost
+
+# Clone the code
+git clone --recursive -j16 https://github.com/OSSIA/score
+cd score
+
+# Build
+mkdir build
+cd build
+cmake ~/score -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt -DSCORE_CONFIGURATION=debug -GNinja
+ninja
+
+# Run
+./score
 ```
