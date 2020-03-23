@@ -96,3 +96,26 @@ Once CMake has ran successfully, do :
 To be safe, you should have at least 10 gigabytes free on your hard drive before starting a build.
 
 # 1.b Building with Qt Creator
+
+# 2. Quick scripts to get started
+
+## Ubuntu 18.04, 18.10, 19.04, 19.10
+
+```
+# Install dependencies
+apt update
+apt -y install clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev  liblilv-dev libsuil-dev git mesa-common-dev
+apt -y install python3-pip python3.8 p7zip-full
+python3.8 -m pip install aqtinstall
+python3.8 -m aqt install --outputdir ~/Qt 5.14.1 linux desktop
+
+# Clone the code
+git clone --recursive -j16 https://github.com/OSSIA/score --depth=1 -b master
+cd score
+
+# Build
+mkdir build
+cd build
+CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -GNinja
+ninja 
+```
