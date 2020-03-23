@@ -168,7 +168,6 @@ cd build
 CC=clang CXX=clang++ cmake .. -DSCORE_CONFIGURATION=debug -GNinja
 ninja 
 
-
 # Run
 ./run.sh
 ```
