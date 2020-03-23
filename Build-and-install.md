@@ -2,4 +2,4 @@ Depending on the reasons that landed you on this page, you may want to look at t
 
 * If you want to package ossia score for a Linux distribution or something like that, please refer to [[Packaging score for Linux]].
 * If you are an *user* of score and want to build the latest version, please refer to [[Creating a release build]].
-* If you want to do *develop* score then follow [[Hacking on score]].
+* If you want to *develop* score then follow [[Hacking on score]].
