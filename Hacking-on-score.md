@@ -172,6 +172,25 @@ ninja
 ./run.sh
 ```
 
+## OpenSuse Tumbleweed
+```
+# Install dependencies
+zypper install libqt5-qtbase-devel cmake clang ninja boost-devel lld llvm-devel libjack-devel portaudio-devel lv2-devel liblilv-0-devel suil-devel libSDL2-devel libqt5-qtdeclarative-devel  libqt5-qtwebsockets-devel libqt5-qttools  libqt5-qtserialport-devel libqt5-qtquickcontrols2 libqt5-qtimageformats-devel ffmpeg-4-libavcodec-devel ffmpeg-4-libavdevice-devel ffmpeg-4-libavfilter-devel ffmpeg-4-libavformat-devel ffmpeg-4-libswresample-devel
+
+# Clone the code
+git clone --recursive -j16 https://github.com/OSSIA/score
+cd score
+
+# Build
+mkdir build
+cd build
+CC=clang CXX=clang++ cmake .. -DSCORE_CONFIGURATION=debug -DOSSIA_USE_FAST_LINKER=1 -GNinja
+ninja 
+
+# Run
+./run.sh
+```
+
 ## macOS
 
 First install XCode and [Homebrew](https://brew.sh).
