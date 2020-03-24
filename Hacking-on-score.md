@@ -2,6 +2,12 @@ This page presents how to start developing things on ossia score.
 
 We recommend heavily to use QtCreator as IDE to do so, or at least an IDE with native support for CMake.
 
+# Quickstart
+
+- [For Windows](https://github.com/OSSIA/score/wiki/Hacking-on-score#windows-with-visual-studio)
+- [For macOS](https://github.com/OSSIA/score/wiki/Hacking-on-score#macos)
+- [For various Linux distros](https://github.com/OSSIA/score/wiki/Hacking-on-score#arch-linux)
+
 # System dependencies
 
 Ensure that you have the latest version of Qt, boost, and your C++ compiler installed.
@@ -35,12 +41,7 @@ However, to get a complete build with support for more features, more is needed 
 
 They can be downloaded either from here for a pre-built set of packages : https://github.com/OSSIA/sdk/releases
 
-Or you can install them with your package manager of choice. 
-See [Section 2 for quick build instructions](https://github.com/OSSIA/score/wiki/Hacking-on-score#2-quick-scripts-to-get-started) : 
-
-- [For Windows](https://github.com/OSSIA/score/wiki/Hacking-on-score#windows-with-visual-studio)
-- [For macOS](https://github.com/OSSIA/score/wiki/Hacking-on-score#macos)
-- [For various Linux distros](https://github.com/OSSIA/score/wiki/Hacking-on-score#arch-linux)
+Or you can install them with your package manager of choice - see the packages for each platform at the end of this document. 
 
 # Useful documentation
 
