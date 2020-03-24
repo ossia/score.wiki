@@ -254,3 +254,20 @@ cmake --build . --config Release --target install
 cd installed
 score.exe
 ```
+
+## Windows (with MSYS2)
+
+In a mingw-w64 terminal : 
+```
+# Install dependencies
+pacman -S git mingw-w64-x86_64-clang mingw-w64-x86_64-lld mingw-w64-x86_64-cmake mingw-w64-x86_64-qt5 mingw-w64-x86_64-ninja mingw-w64-x86_64-ffmpeg mingw-w64-x86_64-portaudio
+
+# Build
+cmake ../score -DCMAKE_PREFIX_PATH="c:/Qt/5.14.1/msvc2017_64" -DOSSIA_SDK="c:/score-sdk-msvc" -DSCORE_CONFIGURATION=static-debug -DCMAKE_INSTALL_PREFIX=installed
+cmake --build . --config Release 
+cmake --build . --config Release --target install
+
+# Run
+cd installed
+score.exe
+```
