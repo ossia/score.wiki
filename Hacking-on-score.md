@@ -256,14 +256,25 @@ score.exe
 ```
 
 ## Windows (with MSYS2)
+First download https://github.com/OSSIA/sdk/releases/download/sdk14/score-sdk-mingw.7z and extract it in your `c:\` (the folder should look like `c:\score-sdk\ffmpeg`)
 
-In a mingw-w64 terminal : 
+Then, in a mingw-w64 terminal (not an MSYS terminal, this is very important ! if in doubt, run `c:\msys64\mingw64.exe`): 
+
 ```
 # Install dependencies
-pacman -S git mingw-w64-x86_64-clang mingw-w64-x86_64-libc++ mingw-w64-x86_64-lld mingw-w64-x86_64-cmake mingw-w64-x86_64-qt5 mingw-w64-x86_64-ninja mingw-w64-x86_64-ffmpeg mingw-w64-x86_64-portaudio
+pacman -S mingw-w64-x86_64-cmake  mingw-w64-x86_64-ninja
 
 # Build
-cmake ../score -DCMAKE_PREFIX_PATH="c:/Qt/5.14.1/msvc2017_64" -DOSSIA_SDK="c:/score-sdk-msvc" -DSCORE_CONFIGURATION=static-debug -DCMAKE_INSTALL_PREFIX=installed
+cmake ../score \
+  -GNinja \
+  -DCMAKE_C_COMPILER="c:/score-sdk/llvm/bin/clang.exe" \
+  -DCMAKE_CXX_COMPILER="c:/score-sdk/llvm/bin/clang++.exe" \
+  -DCMAKE_PREFIX_PATH="c:/score-sdk/qt5-dynamic" \
+  -DOSSIA_SDK="c:/score-sdk" \
+  -DSCORE_CONFIGURATION=debug \
+  -DOSSIA_USE_FAST_LINKER=1 \
+  -DCMAKE_INSTALL_PREFIX=installed
+
 cmake --build . --config Release 
 cmake --build . --config Release --target install
 
