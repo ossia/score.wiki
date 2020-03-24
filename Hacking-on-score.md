@@ -2,7 +2,7 @@ This page presents how to start developing things on ossia score.
 
 We recommend heavily to use QtCreator as IDE to do so, or at least an IDE with native support for CMake.
 
-# 0. System dependencies
+# System dependencies
 
 Ensure that you have the latest version of Qt, boost, and your C++ compiler installed.
 
@@ -20,30 +20,36 @@ At the time of this writing, this means for the minimal dependencies :
 
 However, to get a complete build with support for more features, more is needed : 
 
-| Software    | Version |
-|-------------|---------|
-| FFMPEG      | 4.x     | # Required for sound playback
-| LLVM        | 9.x     | # Required for Faust support
-| OpenSSL     | 1.1.x   | # Required to connect to wss / https
-| Faust       | Latest  | # Required to load Faust plug-ins
-| suil, lilv  | Latest  | # Required to load LV2 plug-ins
-| PortAudio   | Latest  | # Required to playback sound using Coreaudio, ASIO, ALSA, Pulseaudio...
-| JACK2       | Latest  | # Required to playback sound using JACK
-| SDL2        | Latest  | # Required to have gamepad support
+| Software      | Version |
+|---------------|---------|
+| FFMPEG        | 4.x     | # Required for sound playback
+| LLVM          | 9.x     | # Required for Faust support
+| OpenSSL       | 1.1.x   | # Required to connect to wss / https
+| Faust         | Latest  | # Required to load Faust plug-ins
+| suil, lilv    | Latest  | # Required to load LV2 plug-ins
+| PortAudio     | Latest  | # Required to playback sound using Coreaudio, ASIO, ALSA, Pulseaudio...
+| JACK2         | Latest  | # Required to playback sound using JACK
+| SDL2          | Latest  | # Required to have gamepad support
+| qt 5.15       | Latest  | # Required for the GFX addon
+| qtshadertools | Latest  | # Required for the GFX addon
 
 They can be downloaded either from here for a pre-built set of packages : https://github.com/OSSIA/sdk/releases
 
-Or you can install,them for your package manager. 
-See [Section 2 for that](https://github.com/OSSIA/score/wiki/Hacking-on-score#2-quick-scripts-to-get-started).
+Or you can install them with your package manager of choice. 
+See [Section 2 for quick build instructions](https://github.com/OSSIA/score/wiki/Hacking-on-score#2-quick-scripts-to-get-started) : 
 
-# 0.1 Useful documentation
+- [For Windows](https://github.com/OSSIA/score/wiki/Hacking-on-score#windows-with-visual-studio)
+- [For macOS](https://github.com/OSSIA/score/wiki/Hacking-on-score#macos)
+- [For various Linux distros](https://github.com/OSSIA/score/wiki/Hacking-on-score#arch-linux)
+
+# Useful documentation
 
 - (Using) CMake : https://cliutils.gitlab.io/modern-cmake/chapters/intro/running.html
 - (Writing) CMake : https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html
 - Qt : https://doc.qt.io/qt-5/gettingstarted.html
 - Qt Creator : https://doc.qt.io/qtcreator/index.html 
 
-# 1.a Building on the command line
+# Building on the command line
 
 First get a recursive clone of the repository : 
 
@@ -80,9 +86,9 @@ Once CMake has ran successfully, do :
 
 To be safe, you should have at least 15 gigabytes free on your hard drive before starting a build.
 
-# 1.b Building with Qt Creator
+# Building with Qt Creator
 
-# 2. Quick scripts to get started
+# Quick scripts to get started
 
 ## Arch Linux
 ```
