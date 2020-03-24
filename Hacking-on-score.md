@@ -212,3 +212,38 @@ ninja
 # Run
 ./score
 ```
+
+## Windows (with Visual Studio)
+
+First install:
+* The latest version of Visual Studio 2019 (16.5 as of march 2020)
+* [git](https://gitforwindows.org/)
+* [CMake](https://cmake.org/)
+* [Python](https://www.python.org)
+* Take a few seconds to contemplate the easiness of building on the above Unix platforms
+* Extract https://github.com/OSSIA/sdk/releases/download/sdk14/win-audio-sdk-msvc.zip in your `c:\` so that the folders once extracted look like `c:\score-sdk-msvc\portaudio` and `c:\score-sdk-msvc\ffmpeg`
+
+
+Run a `x64 Native Tools Command Prompt for VS 2019`: 
+![Screenshot](https://imgur.com/chDaR6J)
+
+In the command prompt, install Qt: 
+
+(Assuming your development environment is in a `c:\dev` folder)
+```
+cd c:\dev
+
+# Install dependencies
+## Qt
+pip install aqtinstall
+aqt install --outputdir c:\Qt 5.14.1 windows desktop win64_msvc2017_64
+
+# Build
+cmake ../score -DCMAKE_PREFIX_PATH="c:/Qt/5.14.1/msvc2017_64" -DOSSIA_SDK="c:/score-sdk-msvc" -DSCORE_CONFIGURATION=static-debug -DCMAKE_INSTALL_PREFIX=installed
+cmake --build . --config Release 
+cmake --build . --config Release --target install
+
+# Run
+cd installed
+score.exe
+```
