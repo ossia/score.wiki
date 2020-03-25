@@ -89,6 +89,8 @@ To be safe, you should have at least 15 gigabytes free on your hard drive before
 
 # Building with Qt Creator
 
+Refer to this video : https://www.youtube.com/watch?v=LSifHFbuky0
+
 # Quick scripts to get started
 
 ## Arch Linux
