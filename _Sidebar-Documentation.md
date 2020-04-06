@@ -2,7 +2,7 @@
 
 [[Features list]]
 
-[Glossary](http://i-score.org/glossary/)
+[Glossary](https://ossia.io/glossary)
 
 ## Dev Guide
 
