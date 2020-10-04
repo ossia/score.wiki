@@ -110,10 +110,11 @@ ninja
 # Run
 ./ossia-score
 ```
-## Ubuntu 18.04, 18.10, 19.04, 19.10
+## Ubuntu 20.04, 19.10, 19.04, 18.10, 18.04
 
 ```
 # Install dependencies
+snap install cmake --edge --classic
 apt update
 apt -y install clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev liblilv-dev libsuil-dev git mesa-common-dev
 apt -y install python3-pip python3.8 p7zip-full
