@@ -20,7 +20,7 @@ Your compiler need to be recent; supported compilers are:
 * gcc >= 8
 * clang >= 8
 * Xcode >= 11
-* Visual Studio 2019 
+* Visual Studio 2019 (currently broken !)
 
 
 What does **not** work : 
@@ -129,8 +129,45 @@ Or
 
 
 
+## Build on Windows with Clang
 
-## Build on Windows with MSVC
+- Download and extract the latest MinGW SDK here : https://github.com/ossia/sdk/releases/tag/sdk16
+in `c:\score-sdk` (so you should have a `c:\score-sdk\llvm\` folder for instance).
+
+- Install dependencies: CMake and ninja. 
+
+With chocolatey: 
+
+    cinst -y cmake ninja
+
+- Build from a cmd shell (note: this will take 10-15 minutes on a good machine)
+
+```
+mkdir build
+cd build
+
+set PATH=%PATH%;c:\score-sdk\llvm\bin
+cmake -GNinja c:/path/to/score ^
+  -DCMAKE_C_COMPILER=c:/score-sdk/llvm/bin/clang.exe ^
+  -DCMAKE_CXX_COMPILER=c:/score-sdk/llvm/bin/clang++.exe ^
+  -DCMAKE_BUILD_TYPE=Release ^
+  -DOSSIA_SDK=c:\score-sdk ^
+  -DCMAKE_INSTALL_PREFIX=release ^
+  -DCMAKE_PREFIX_PATH="c:/score-sdk/qt5-static;c:/score-sdk/llvm-libs;c:/score-sdk/SDL2;c:/score-sdk" ^
+  -DCMAKE_UNITY_BUILD=1 ^
+  -DOSSIA_STATIC_EXPORT=1 ^
+  -DSCORE_INSTALL_HEADERS=1 ^
+  -DDEPLOYMENT_BUILD=1
+              
+cmake --build .
+cmake --build . --target package
+```
+
+This will create an installer for the latest version.
+Alternatively, replace `cmake --build . --target package` by `cmake --build . --target install` to install the executable directly in the 
+`release` subfolder of your build folder.
+
+## Build on Windows with MSVC (currently broken !)
 
 This requires at least Visual Studio 2017 15.9.6, freely available from Microsoft's website.
 
@@ -150,25 +187,6 @@ The relevant folders are :
 
 This creates an installable package, install it and run score from your desktop. Else you have to copy the Qt DLLs and plug-ins to the folder where `score.exe` was built.
 
-## Build on Windows with MinGW
-
-Download and extract : https://www.dropbox.com/s/4hc09x926sa6w2k/iscore-windows-sdk.7z
-in c:\projects
-
-A batch script (inspired from what Appveyor does) could then look like this, for MinGW : 
-
-```
-set QTDIR=c:\projects\score\iscore-windows-sdk\qt-5.9
-set MINGW=c:\projects\score\iscore-windows-sdk\mingw64
-set CMAKE_PATH=c:\projects\score\iscore-windows-sdk\cmake
-
-mkdir build
-cd build
-set PATH=%CMAKE_PATH%\bin;%QTDIR%\bin;%MINGW%\bin;
-cmake -G"MinGW Makefiles" -DCMAKE_TOOLCHAIN_FILE=CMake/Configurations/travis/appveyor-mingw-static-release.toolchain -DSCORE_CONFIGURATION=appveyor-mingw-static-release -DISCORE_SDK_PATH=c:/projects/score/iscore-windows-sdk ../score
-cmake --build . --target all_unity -- -j8
-cpack
-```
 
 ## Android
 
