@@ -13,6 +13,9 @@ To build, you will need the following dependencies :
  * (optional) FFMPEG (http://www.ffmpeg.org) (>= 3.3)
  * A **recursive** clone of the score repository : `git clone --recursive https://github.com/OSSIA/score`. 
 
+The easiest way to get most dependencies is by downloading our SDK for your platform: 
+https://github.com/ossia/sdk/releases/tag/sdk16
+
 **Important:** do not use the source releases produced by GitHub : 
 they do not have the submodules and compiling with them won't work.
 
