@@ -116,10 +116,10 @@ ninja
 # Install dependencies
 snap install cmake --edge --classic
 apt update
-apt -y install clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev libclang-dev liblilv-dev libsuil-dev git mesa-common-dev
+apt -y install clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev ninja-build portaudio19-dev llvm-dev libclang-dev liblilv-dev libsuil-dev git mesa-common-dev
 apt -y install python3-pip python3.8 p7zip-full
 python3.8 -m pip install aqtinstall
-python3.8 -m aqt install --outputdir ~/Qt 5.14.1 linux desktop
+python3.8 -m aqt install --outputdir ~/Qt 5.15.1 linux desktop
 
 # Clone the code
 git clone --recursive -j16 https://github.com/OSSIA/score
@@ -128,7 +128,7 @@ cd score
 # Build
 mkdir build
 cd build
-CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
+CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.15.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
 ninja 
 
 # Run
@@ -143,7 +143,7 @@ apt update
 apt -y install clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev liblilv-dev libsuil-dev git mesa-common-dev
 apt -y install python3-pip python3 p7zip-full
 python3 -m pip install aqtinstall
-python3 -m aqt install --outputdir ~/Qt 5.14.1 linux desktop
+python3 -m aqt install --outputdir ~/Qt 5.15.1 linux desktop
 
 # Clone the code
 git clone --recursive -j16 https://github.com/OSSIA/score
@@ -152,7 +152,7 @@ cd score
 # Build
 mkdir build
 cd build
-CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.14.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
+CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.15.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
 ninja 
 
 # Run
@@ -246,10 +246,10 @@ cd c:\dev
 # Install dependencies
 ## Qt
 pip install aqtinstall
-aqt install --outputdir c:\Qt 5.14.1 windows desktop win64_msvc2017_64
+aqt install --outputdir c:\Qt 5.15.1 windows desktop win64_msvc2017_64
 
 # Build
-cmake ../score -DCMAKE_PREFIX_PATH="c:/Qt/5.14.1/msvc2017_64" -DOSSIA_SDK="c:/score-sdk-msvc" -DSCORE_CONFIGURATION=static-debug -DCMAKE_INSTALL_PREFIX=installed
+cmake ../score -DCMAKE_PREFIX_PATH="c:/Qt/5.15.1/msvc2017_64" -DOSSIA_SDK="c:/score-sdk-msvc" -DSCORE_CONFIGURATION=static-debug -DCMAKE_INSTALL_PREFIX=installed
 cmake --build . --config Release 
 cmake --build . --config Release --target install
 
