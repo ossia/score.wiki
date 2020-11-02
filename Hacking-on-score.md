@@ -140,19 +140,32 @@ ninja
 ```
 # Install dependencies
 apt update
-apt -y install clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev llvm-dev liblilv-dev libsuil-dev git mesa-common-dev
+apt -y install build-essential libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev git mesa-common-dev 
+
+# If you want to use the latest Qt which fixes a lot of bugs present in Debian's old version
 apt -y install python3-pip python3 p7zip-full
 python3 -m pip install aqtinstall
 python3 -m aqt install --outputdir ~/Qt 5.15.1 linux desktop
+
+# Else use that: 
+apt -y install qtbase5-dev qtdeclarative5-dev qtbase5-private-dev qtdeclarative5-private-dev 
+
+# Also useful but not mandatory (support for LV2, wiimotes, serial port, etc...):
+apt -y install llvm-dev libbluetooth-dev libqt5serialport5-dev libqt5websockets5-dev libfftw3-dev liblilv-dev libsuil-dev 
 
 # Clone the code
 git clone --recursive -j16 https://github.com/OSSIA/score
 cd score
 
-# Build
+# Build 
 mkdir build
 cd build
-CC=clang CXX=clang++ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.15.1/gcc_64 -DSCORE_CONFIGURATION=debug -GNinja
+# The line with PREFIX is only necessary if you used the latest Qt
+cmake .. \
+  -DCMAKE_PREFIX_PATH=~/Qt/5.15.1/gcc_64 \
+  -DCMAKE_BUILD_TYPE=Debug \
+  -GNinja
+
 ninja 
 
 # Run
