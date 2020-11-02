@@ -140,7 +140,7 @@ ninja
 ```
 # Install dependencies
 apt update
-apt -y install build-essential libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev git mesa-common-dev 
+apt -y install build-essential libboost-dev libavdevice-dev libavformat-dev libswresample-dev cmake ninja-build portaudio19-dev git mesa-common-dev 
 
 # If you want to use the latest Qt which fixes a lot of bugs present in Debian's old version
 apt -y install python3-pip python3 p7zip-full
