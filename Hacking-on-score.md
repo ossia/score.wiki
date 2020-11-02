@@ -135,7 +135,7 @@ ninja
 ./run.sh
 ```
 
-## Debian stable
+## Debian stable (also derivatives such as LibraZiK)
 
 ```
 # Install dependencies
