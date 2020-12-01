@@ -23,14 +23,25 @@ The procedure is straightforward:
 
 ```bash
 # Configure step
-cmake -Wno-dev -DSCORE_CONFIGURATION=static-release -DDEPLOYMENT_BUILD=1 -DCMAKE_SKIP_RPATH=ON -DCMAKE_INSTALL_PREFIX="/usr" "srcdir"
+cmake -Wno-dev \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_UNITY_BUILD=1 \
+  -DDEPLOYMENT_BUILD=1 \
+  -DCMAKE_SKIP_RPATH=ON \
+  -DCMAKE_INSTALL_PREFIX="/usr" \
+  "srcdir"
 
 # Build step
 # Just running make is possible but will be much slower.
-cmake --build . --target all_unity # adding -- -j4 at least will greatly increase build speed
+cmake --build . # adding -- -j4 at least will greatly increase build speed
     
 # Install step
 # do **not** just run make install, else score will install a lot of unneeded headers (boost, etc). 
 cmake -DCMAKE_INSTALL_DO_STRIP=1 -DCOMPONENT=OssiaScore -P cmake_install.cmake
 ```
+
+### Important note
+Due to a bug not fixed in mainline LLVM yet, we recommend disabling the JIT plug-in which may cause crashes (will be fixed in LLVM-12 ; LLVM-11 and LLVM-10 won't work). Add the following to the CMake invocation:
+
+    -DSCORE_DISABLED_PLUGINS="score-plugin-jit"
 
