@@ -14,7 +14,7 @@ To build, you will need the following dependencies :
  * A **recursive** clone of the score repository : `git clone --recursive https://github.com/OSSIA/score`. 
 
 The easiest way to get most dependencies is by downloading our SDK for your platform: 
-https://github.com/ossia/sdk/releases/tag/sdk16
+https://github.com/ossia/sdk/releases/tag/sdk17
 
 **Important:** do not use the source releases produced by GitHub : 
 they do not have the submodules and compiling with them won't work.
@@ -40,7 +40,7 @@ What does **not** work :
 sudo apt-get update -qq
 sudo apt-get install wget software-properties-common
 
-wget -nv https://github.com/Kitware/CMake/releases/download/v3.16.0-rc4/cmake-3.16.0-rc4-Linux-x86_64.tar.gz -O cmake-linux.tgz 
+wget -nv https://github.com/Kitware/CMake/releases/download/v3.19.1/cmake-3.19.1-Linux-x86_64.tar.gz -O cmake-linux.tgz 
 tar xaf cmake-linux.tgz
 rm cmake-linux.tgz
 mv cmake* /opt/
@@ -71,7 +71,7 @@ sudo apt-get install -qq --force-yes \
 
     mkdir -p build_folder
     cd build_folder
-    /opt/cmake-3.16.0-rc4-Linux-x86_64/bin/cmake path/to/score \
+    /opt/cmake-3.19.1-Linux-x86_64/bin/cmake path/to/score \
       -DCMAKE_C_COMPILER=/usr/bin/gcc-9 \
       -DCMAKE_CXX_COMPILER=/usr/bin/g++-9 \
       -DCMAKE_PREFIX_PATH=/opt/qt513 \
