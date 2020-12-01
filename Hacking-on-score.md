@@ -117,9 +117,14 @@ ninja
 snap install cmake --edge --classic
 apt update
 apt -y install clang lld build-essential libavdevice-dev libavformat-dev libswresample-dev ninja-build portaudio19-dev llvm-dev libclang-dev liblilv-dev libsuil-dev git mesa-common-dev
-apt -y install python3-pip python3.8 p7zip-full
-python3.8 -m pip install aqtinstall
-python3.8 -m aqt install --outputdir ~/Qt 5.15.1 linux desktop
+
+# If you want to use the latest Qt which fixes a lot of bugs present in Debian's old version
+apt -y install python3-pip python3 p7zip-full
+python3 -m pip install aqtinstall
+python3 -m aqt install --outputdir ~/Qt 5.15.1 linux desktop
+
+# Else use that: 
+apt -y install qtbase5-dev qtdeclarative5-dev qtbase5-private-dev qtdeclarative5-private-dev libqt5websockets5-dev
 
 # Clone the code
 git clone --recursive -j16 https://github.com/OSSIA/score
@@ -148,7 +153,7 @@ python3 -m pip install aqtinstall
 python3 -m aqt install --outputdir ~/Qt 5.15.1 linux desktop
 
 # Else use that: 
-apt -y install qtbase5-dev qtdeclarative5-dev qtbase5-private-dev qtdeclarative5-private-dev 
+apt -y install qtbase5-dev qtdeclarative5-dev qtbase5-private-dev qtdeclarative5-private-dev libqt5websockets5-dev
 
 # Also useful but not mandatory (support for LV2, wiimotes, serial port, etc...):
 apt -y install llvm-dev libbluetooth-dev libqt5serialport5-dev libqt5websockets5-dev libfftw3-dev liblilv-dev libsuil-dev 
