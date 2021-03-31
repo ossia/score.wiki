@@ -4,9 +4,9 @@ We recommend heavily to use QtCreator as IDE to do so, or at least an IDE with n
 
 # Quickstart
 
-- [For Windows](https://github.com/OSSIA/score/wiki/Hacking-on-score#windows-with-visual-studio)
-- [For macOS](https://github.com/OSSIA/score/wiki/Hacking-on-score#macos)
-- [For various Linux distros](https://github.com/OSSIA/score/wiki/Hacking-on-score#arch-linux)
+- [For Windows](https://github.com/ossia/score/wiki/Hacking-on-score#windows-with-visual-studio)
+- [For macOS](https://github.com/ossia/score/wiki/Hacking-on-score#macos)
+- [For various Linux distros](https://github.com/ossia/score/wiki/Hacking-on-score#arch-linux)
 
 # System dependencies
 
@@ -15,14 +15,14 @@ Ensure that you have the latest version of Qt, boost, and your C++ compiler inst
 *Note* : to ensure a very fast build time, it is recommended to use clang as compiler and ninja for building, on every platform.
 Additionally, on Linux and Windows `lld` can be used as a linker. It is quite faster than `GNU ld` and `gold`.
 
-At the time of this writing, this means for the minimal dependencies :  
+At the time of this writing, this means :  
 
-| Software | Version                       |
-|----------|-------------------------------|
-| Compiler | clang 9 or gcc 9 or msvc 2019 |
-| Qt       | 5.14                          |
-| Boost    | 1.72                          |
-| CMake    | 3.17                          |
+| Software | Version                         |
+|----------|---------------------------------|
+| Compiler | clang 11 or gcc 10 or msvc 2019 |
+| Qt       | 5.15                            |
+| Boost    | 1.75                            |
+| CMake    | 3.20                            |
 
 However, to get a complete build with support for more features, more is needed : 
 
@@ -39,7 +39,7 @@ However, to get a complete build with support for more features, more is needed 
 | qt 5.15       | Latest  | # Required for the GFX addon
 | qtshadertools | Latest  | # Required for the GFX addon
 
-They can be downloaded either from here for a pre-built set of packages : https://github.com/OSSIA/sdk/releases
+They can be downloaded either from here for a pre-built set of packages : https://github.com/ossia/sdk/releases
 
 Or you can install them with your package manager of choice - see the packages for each platform at the end of this document. 
 
@@ -54,24 +54,30 @@ Or you can install them with your package manager of choice - see the packages f
 
 First get a recursive clone of the repository : 
 
-    $ git clone --recursive -j16 https://github.com/OSSIA/score
+    $ git clone --recursive -j16 https://github.com/ossia/score
 
 Pass the following options to `cmake` to ensure maximal build speed : 
 
     -GNinja 
-    -DSCORE_CONFIGURATION=debug 
     -DCMAKE_C_COMPILER=/path/to/clang 
     -DCMAKE_CXX_COMPILER=/path/to/clang++ 
-    -DOSSIA_USE_FAST_LINKER=1
+    -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld"
+    -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld"
+    -DCMAKE_BUILD_TYPE=Debug
+    -DSCORE_PCH=1
+    -DSCORE_DYNAMIC_PLUGINS=1
 
 For instance, for generating the build files on Ubuntu, Debian or Linux Mint, that gives : 
 
-    cmake /path/to/score                    \
-      -GNinja                               \
-      -DSCORE_CONFIGURATION=debug           \
-      -DCMAKE_C_COMPILER=/usr/bin/clang     \
-      -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
-      -DOSSIA_USE_FAST_LINKER=1      
+    cmake /path/to/score                         \
+      -GNinja                                    \
+      -DCMAKE_C_COMPILER=/usr/bin/clang          \
+      -DCMAKE_CXX_COMPILER=/usr/bin/clang++      \
+      -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld" \
+      -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld"    \
+      -DCMAKE_BUILD_TYPE=Debug                   \
+      -DSCORE_PCH=1                              \
+      -DSCORE_DYNAMIC_PLUGINS=1
 
 *Note : * Run the cmake command in a separate build folder, especially not in the source directory of score ! 
 
