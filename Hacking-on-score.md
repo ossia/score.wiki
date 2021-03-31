@@ -56,6 +56,11 @@ First get a recursive clone of the repository :
 
     $ git clone --recursive -j16 https://github.com/ossia/score
 
+The prefered way to build when hacking on the software is with [cninja](https://github.com/jcelerier/cninja):
+
+    cninja ~/path/to/score developer
+
+Alternatively, one can build with CMake.
 Pass the following options to `cmake` to ensure maximal build speed : 
 
     -GNinja 
