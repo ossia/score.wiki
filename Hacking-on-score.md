@@ -20,7 +20,7 @@ At the time of this writing, this means :
 | Software | Version                         |
 |----------|---------------------------------|
 | Compiler | clang 11 or gcc 10 or msvc 2019 |
-| Qt       | 5.15                            |
+| Qt       | 5.15 (Qt6 is not supported yet) |
 | Boost    | 1.75                            |
 | CMake    | 3.20                            |
 
@@ -83,7 +83,7 @@ For instance, for generating the build files on Ubuntu, Debian or Linux Mint, th
 
 If you are not using your distribution's Qt version because it's too old, pass the path to a recent version with, for instance,  
 
-    -DCMAKE_PREFIX_PATH=/home/yourname/Qt/5.14.1/gcc_64
+    -DCMAKE_PREFIX_PATH=/home/yourname/Qt/5.15.3/gcc_64
 
 The path must contain a `lib` folder in which CMake is going to look for Qt.
 
