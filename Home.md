@@ -1,11 +1,8 @@
-### Welcome to the score wiki!
+### Welcome to the ossia score wiki!
 
-If you want to install score, you can get the latest version on the [release page](https://github.com/OSSIA/score/releases).
+If you want to install *ossia score*, you can get the latest version on the [release page](https://github.com/ossia/score/releases).
 
-You can also build it. Find infos here : [[Build and install]].
-
-Once you're ready, become familiar with the score [Glossary](http://ossia.io/glossary/) and the [[Features List]]. Tutorials and news are on the main [website](http://ossia.io).
-
-Concerning developers, there are pages about software structure, choice and organization, that you can find under the "Dev Guide" menu. 
-
-To contact us, you can use the form on "[about](http://ossia.io/about)" page on the website or subscribe to the [newsletters](http://ossia.io/mailing-lists).
+* A bit lost ? Check out our ["About" page](https://ossia.io/score/about.html) !
+* Tutorials and news are available on the main [website](http://ossia.io).
+* The user manual, which explains how to use *ossia score* [can be accessed here](https://ossia.io/score-docs/).
+* The developer manual, which explains how to build *ossia score*, describes the source code and explains how to build plug-ins [can be accessed here](https://ossia.io/score-docs/development).
